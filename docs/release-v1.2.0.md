@@ -24,7 +24,7 @@ Architecture release. Adds **QSM-ARCH v1.1.0**, the Layer and Engine Operating M
 - **TSS v1.2.0** — context lifecycle cross-ref (§6); governance change classes, deprecation policy, release front matter, and conflict resolution taxonomy (§14.1–14.4); Appendix Z.3 (QSM-ARCH A-levels as separate axis).
 - **QSM v1.1.0** — Max-Neef as default SELF needs framework; Appendix G (needs frameworks per context).
 
-Full details: [`CHANGELOG.md`](CHANGELOG.md) [1.2.0].
+Full details: [`CHANGELOG.md`](../CHANGELOG.md) [1.2.0].
 
 **Concept DOI (always latest):** [10.5281/zenodo.20436569](https://doi.org/10.5281/zenodo.20436569)
 
