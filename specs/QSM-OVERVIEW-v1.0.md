@@ -7,7 +7,7 @@ excerpt: >-
   Conceptual overview of the Quantified Stewardship Model, a domain-agnostic framework for stewarding a self, household, property, organization or community. It organizes stewardship around three orienting questions, eight implementation layers and five context types. People and agents read it before any other document in the specification package.
 status: current
 owner: caitlin
-last-reviewed:
+last-reviewed: 2026-12-20
 ---
 # Quantified Stewardship — Conceptual Overview
 **Document type:** Conceptual overview (Layer 1 — human and agent entry point)  

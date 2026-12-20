@@ -7,7 +7,7 @@ excerpt: >-
   Normative interface for AI agents acting as fiduciaries inside stewardship contexts. It specifies the data structures, behavioral constraints, delegation rules and accountability mechanisms an agent needs to operate in a QSM-conformant environment. A formally declared hardened context is required before any agent acts, with HEARTH as the reference implementation.
 status: current
 owner: caitlin
-last-reviewed:
+last-reviewed: 2026-12-20
 ---
 # QSM-FAI v1.3.0
 ## Quantified Stewardship Model — Fiduciary AI Interface

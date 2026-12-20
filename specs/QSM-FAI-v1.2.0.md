@@ -5,7 +5,7 @@ tags: [qsm-fai, fiduciary-ai, conformance, hearth, implementers, agents]
 slug: qsm-fai-v1-2-0
 status: superseded
 owner: caitlin
-last-reviewed:
+last-reviewed: 2026-12-20
 superseded-by: qsm-fai-v1-3-0
 ---
 > **Superseded.** This is an archived version. The current specification is
