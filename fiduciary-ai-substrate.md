@@ -1,3 +1,14 @@
+---
+title: What Authorizes an AI Agent to Act
+category: [concepts]
+tags: [fiduciary-ai, qsm-fai, practitioners, implementers]
+slug: fiduciary-ai-substrate
+excerpt: >-
+  Plain-language introduction to QSM-FAI for readers outside the standard. It argues that training constraints, runtime permission checks and policy frameworks leave a gap, and that a machine-readable declaration of the fiduciary relationship should exist before an agent acts. The fiduciary duties of care, loyalty and disclosure serve as the model.
+status: current
+owner: caitlin
+last-reviewed: 2026-12-20
+---
 # What Authorizes an AI Agent to Act?
 
 *A plain-language introduction to QSM-FAI and the case for a fiduciary AI substrate.*

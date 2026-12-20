@@ -1,3 +1,14 @@
+---
+title: Releasing The Stewardship Standard
+category: [practice]
+tags: [release-process, versioning, zenodo, github-actions, maintainers]
+slug: releasing-the-standard
+excerpt: >-
+  Release procedure for the Stewardship Standard, covering how a version becomes visible as a git tag, GitHub Release and Zenodo deposit. Bumping version and date in CITATION.cff triggers the automation, and a drift check compares the changelog, citation file, Zenodo metadata and latest tag. It exists because bundles 1.3.0 and 1.4.0 went unreleased for nineteen days.
+status: current
+owner: caitlin
+last-reviewed: 2026-12-20
+---
 # Releasing The Stewardship Standard
 
 **Why this file exists:** bundles **1.3.0** and **1.4.0** were authored on 2026-07-06 and never

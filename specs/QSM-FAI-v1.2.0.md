@@ -1,3 +1,13 @@
+---
+title: QSM Fiduciary AI Interface v1.2.0
+category: [standard]
+tags: [qsm-fai, fiduciary-ai, conformance, hearth, implementers, agents]
+slug: qsm-fai-v1-2-0
+status: superseded
+owner: caitlin
+last-reviewed: 2026-12-20
+superseded-by: qsm-fai-v1-3-0
+---
 > **Superseded.** This is an archived version. The current specification is
 > [QSM-FAI v1.3.0](./QSM-FAI-v1.3.0.md). See `CHANGELOG.md` [1.4.0] for what changed and why.
 
