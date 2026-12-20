@@ -1,3 +1,14 @@
+---
+title: QSM Fiduciary AI Interface v1.3.0
+category: [standard]
+tags: [qsm-fai, fiduciary-ai, conformance, hearth, implementers, agents]
+slug: qsm-fai-v1-3-0
+excerpt: >-
+  Normative interface for AI agents acting as fiduciaries inside stewardship contexts. It specifies the data structures, behavioral constraints, delegation rules and accountability mechanisms an agent needs to operate in a QSM-conformant environment. A formally declared hardened context is required before any agent acts, with HEARTH as the reference implementation.
+status: current
+owner: caitlin
+last-reviewed:
+---
 # QSM-FAI v1.3.0
 ## Quantified Stewardship Model — Fiduciary AI Interface
 ### Normative Specification
