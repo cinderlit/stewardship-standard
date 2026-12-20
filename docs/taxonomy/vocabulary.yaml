@@ -1,0 +1,125 @@
+# Controlled vocabulary for document front matter.
+# Canonical copy: cinderlit/stewardship-standard docs/taxonomy/vocabulary.yaml.
+# Other repos carry a copy; change the canonical one first, then copy it.
+# Format is deliberately flat so the zero-dependency lint can read it:
+# a top-level key, then "  - value" lines. Synonyms are "  - wrong: right".
+
+categories:
+  - standard
+  - concepts
+  - practice
+  - cases
+  - decisions
+  - project
+
+statuses:
+  - draft
+  - current
+  - superseded
+
+tools:
+  - astro
+  - nextjs
+  - cloudflare
+  - home-assistant
+  - zenodo
+  - github-actions
+  - json-schema
+  - rdf-turtle
+  - cursor
+  - claude
+
+domains:
+  - personal-data
+  - privacy
+  - data-brokers
+  - data-subject-requests
+  - property
+  - household
+  - governance
+  - fiduciary-ai
+  - ai-disclosure
+  - design-system
+  - accessibility
+  - seo
+  - branding
+  - licensing
+  - carbon
+  - well-framework
+
+methods:
+  - conformance
+  - versioning
+  - maturity-model
+  - layer-model
+  - release-process
+  - auditing
+  - ontology
+  - data-modeling
+  - editorial-voice
+  - testing
+  - c4-model
+
+audiences:
+  - practitioners
+  - implementers
+  - contributors
+  - agents
+  - maintainers
+
+anchors:
+  - qsm
+  - tss
+  - thrive
+  - qsm-fai
+  - qsm-arch
+  - locus
+  - atlas
+  - tenure
+  - self
+  - hearth
+  - charter
+  - crest
+  - estate
+
+# Rejected forms and the tag to use instead.
+synonyms:
+  - ai-fiduciary: fiduciary-ai
+  - fai: qsm-fai
+  - arch: qsm-arch
+  - a11y: accessibility
+  - home: household
+  - homes: household
+  - real-estate: property
+  - releases: release-process
+  - release: release-process
+  - audit: auditing
+  - audits: auditing
+  - voice: editorial-voice
+  - tone: editorial-voice
+  - schema: json-schema
+  - schemas: json-schema
+  - ontologies: ontology
+  - developers: implementers
+  - builders: implementers
+  - ha: home-assistant
+  - next: nextjs
+  - gdpr: data-subject-requests
+  - colour: design-system
+  - color: design-system
+  - tokens: design-system
+
+# Words that describe a container or a format, never the content. Never valid as tags.
+forbidden:
+  - spec
+  - specification
+  - guide
+  - doc
+  - docs
+  - blog
+  - post
+  - case-study
+  - template
+  - readme
+  - note
+  - notes
