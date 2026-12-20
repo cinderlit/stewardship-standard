@@ -129,6 +129,10 @@ export function isExempt(relPath, text) {
 
 const git = (root, args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 
+function commitExists(root, sha) {
+  try { execFileSync('git', ['cat-file', '-e', `${sha}^{commit}`], { cwd: root, stdio: 'ignore' }); return true; } catch { return false; }
+}
+
 function changedFiles(root, base) {
   const candidates = base ? [base] : ['origin/main', 'main'];
   for (const ref of candidates) {
@@ -203,7 +207,9 @@ export function checkDoc(fm, vocab) {
     if (sents < 2 || sents > 3) e(`excerpt is ${sents} sentences; must be 2-3`);
   }
 
-  if (fm.status === 'superseded' && !fm['superseded-by']) e('status is superseded but "superseded-by" is missing');
+  if (fm.status === 'superseded' && !fm['superseded-by'] && !/-\d{4}-\d{2}-\d{2}$/.test(String(fm.slug ?? ''))) {
+    e('status is superseded but "superseded-by" is missing (only a slug ending in -yyyy-mm-dd may omit it)');
+  }
   return { errors, warnings };
 }
 
@@ -260,7 +266,14 @@ export function run(argv, cwd = process.cwd()) {
 
   for (const { rel, fm } of docs) {
     const sb = fm['superseded-by'];
-    if (sb && typeof sb === 'string' && !sb.includes('/') && !sb.includes(':') && !slugs.has(sb)) {
+    if (!sb || typeof sb !== 'string') continue;
+    if (sb.includes('/')) continue; // external reference, not resolved
+    if (sb.includes(':')) {
+      const m = /^commit:(.*)$/.exec(sb);
+      if (!m) add(rel, 'error', `superseded-by "${sb}" has an unknown prefix; use a slug, a path containing "/", or commit:<sha>`);
+      else if (!/^[0-9a-f]{7,40}$/i.test(m[1])) add(rel, 'error', `superseded-by "${sb}" is not a valid commit reference (commit: plus 7-40 hex characters)`);
+      else if (!commitExists(root, m[1])) add(rel, 'error', `superseded-by commit "${m[1]}" does not exist in this repository`);
+    } else if (!slugs.has(sb)) {
       add(rel, 'error', `superseded-by "${sb}" does not match any document slug`);
     }
   }

@@ -71,13 +71,14 @@ excerpt: >-
 status: current                 # draft | current | superseded
 owner: caitlin
 last-reviewed: 2026-12-20       # set only by a real review
-superseded-by: qsm-fai-v1-4-0   # required when status is superseded
+superseded-by: qsm-fai-v1-4-0   # slug, path or URL containing /, or commit:<sha>; see Who needs it
 ---
 ```
 
 Who needs it:
 - **Knowledge documents** (`standard`, `concepts`, `practice`, `cases`, `decisions`) need all of it. `excerpt` and `last-reviewed` are required only when `status` is `current`.
 - **Project documents** may have front matter. If they do, it is checked.
+- **`superseded-by`** is required when `status` is `superseded`. It is another document's slug (which must exist), an external reference containing `/` (a path or URL, not checked), or `commit:<7-40 hex>` when no replacing document exists (the commit must exist in the repository). A dated record whose slug ends in `-yyyy-mm-dd` may omit it. Any other value containing `:` is an error.
 - **Exempt** files never get front matter: README, AGENTS, CLAUDE, CHANGELOG, CONTRIBUTING, GOVERNANCE, LICENSE*, SECURITY, CITATION, and generated files.
 
 `status` is the lifecycle: should a reader use this version? It is separate from a spec's editorial maturity line in its header ("Final Draft, Ready for Submission"), which says how finished the text is as a standard. Both stay, and the lint reads only `status`.

@@ -190,6 +190,26 @@ test('superseded-by: required, resolved by slug, external reference left alone',
   assert.ok(!has(r, /^old5\.md/));
 });
 
+test('superseded-by: commit refs, omission rule, unknown prefixes', () => {
+  const sup = (o) => good({ status: 'superseded', ...o });
+  const { dir, g } = makeRepo({ 'seed.md': 'x' });
+  const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: dir, encoding: 'utf8' }).trim();
+  fs.writeFileSync(path.join(dir, 'c1.md'), sup({ slug: 'c-one', 'superseded-by': `commit:${sha.slice(0, 10)}` }));
+  fs.writeFileSync(path.join(dir, 'c2.md'), sup({ slug: 'c-two', 'superseded-by': 'commit:xyz1234' }));
+  fs.writeFileSync(path.join(dir, 'c3.md'), sup({ slug: 'c-three', 'superseded-by': 'commit:deadbee' }));
+  fs.writeFileSync(path.join(dir, 'c4.md'), sup({ slug: 'record-2026-01-02' }));
+  fs.writeFileSync(path.join(dir, 'c5.md'), sup({ slug: 'record-undated' }));
+  fs.writeFileSync(path.join(dir, 'c6.md'), sup({ slug: 'c-six', 'superseded-by': 'foo:bar' }));
+  g('add', '-A'); g('commit', '-q', '-m', 'more');
+  const r = lint(dir);
+  assert.ok(!has(r, /^c1\.md/), r.out.join('\n'));
+  assert.ok(has(r, /^c2\.md: error: .*not a valid commit reference/));
+  assert.ok(has(r, /^c3\.md: error: .*does not exist/));
+  assert.ok(!has(r, /^c4\.md/));
+  assert.ok(has(r, /^c5\.md: error: status is superseded but "superseded-by" is missing/));
+  assert.ok(has(r, /^c6\.md: error: .*unknown prefix/));
+});
+
 test('exempt files are never checked or warned', () => {
   const bad = '---\ntitle: x\n---\n';
   const { dir } = makeRepo({
