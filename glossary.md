@@ -55,7 +55,7 @@ noted. In case of conflict, the cited spec governs.
 | **ESTATE** | Multi-property or portfolio-scale stewardship. | QSM, TSS |
 | **CHARTER** | Organizational governance or leadership context. | QSM, TSS |
 | **CREST** | Recurring, seasonal, or episodic responsibility context — distinguished from ESTATE by shape (cyclical/dormant-between-cycles), not scale. | QSM, TSS |
-| **QSM_META** | Singleton, non-steward-owned governance context representing the standard/ontology layer itself, not a stewarded entity. Not a valid target for agent action. *Added v1.1.0.* | QSM, TSS, QSM-FAI |
+| **QSM_META** | Singleton, non-steward-owned governance context representing the standard/ontology domain itself, not a stewarded entity. Not a valid target for agent action. *Added v1.1.0.* | QSM, TSS, QSM-FAI |
 
 ## Conformance levels
 

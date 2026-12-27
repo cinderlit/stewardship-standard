@@ -26,7 +26,7 @@ For normative requirements, see the relevant spec document cited in each entry.
 
 **Context type** — One of the five stewarded categories recognized by QSM: SELF, HEARTH, ESTATE, CHARTER, CREST — plus **QSM_META** (a singleton, non-steward context excluded from stewarded views per QSM-META-01). Public "five contexts" copy refers to the five stewarded types. (QSM)
 
-**CHARTER** — an organization/entity/business governance context with defined leadership. (QSM)
+**CHARTER** — an organization/entity/business governance context whose authority is held by a defined steward or named co-stewards with a stated tiebreak. (QSM)
 
 **CREST** — a governance context with authority distributed across a board/collective/community; the distributed-authority variant of CHARTER (e.g. an HOA). (QSM)
 

@@ -140,11 +140,11 @@ The stewardship stack is a set of five coordinated specifications. They are not 
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│  TSS v1.1.1 — Stewardship Standard                  │
+│  TSS v1.2.0 — Stewardship Standard                  │
 │  Normative umbrella. Governs all other specs.        │
 │  Defines conformance, audit, and change control.     │
 ├─────────────────────────────────────────────────────┤
-│  QSM v1.0.1 — Core Model                            │
+│  QSM v1.1.0 — Core Model                            │
 │  Ontology and stewardship logic.                     │
 │  Context types, entities, roles, needs, actions.    │
 ├────────────────────┬────────────────────────────────┤
@@ -152,11 +152,11 @@ The stewardship stack is a set of five coordinated specifications. They are not 
 │  SELF context      │   CHARTER, CREST specs)         │
 │  layer spec        │                                 │
 ├────────────────────┴────────────────────────────────┤
-│  QSM-ARCH v1.0 — Operating Model                    │
+│  QSM-ARCH v1.2.0 — Operating Model                  │
 │  Eight layers, engines, cross-cutting planes.        │
 │  How QSM implementations are structured.             │
 ├─────────────────────────────────────────────────────┤
-│  QSM-FAI v1.0.1 — Fiduciary AI Interface            │
+│  QSM-FAI v1.3.0 — Fiduciary AI Interface            │
 │  Rules for AI agents acting within the stack.        │
 │  Protects context, capacity, and human authority.    │
 └─────────────────────────────────────────────────────┘
@@ -167,12 +167,12 @@ The stewardship stack is a set of five coordinated specifications. They are not 
 | If you want to… | Read… |
 |---|---|
 | Orient to the full model (start here) | QSM-OVERVIEW v1.0 (this document) |
-| Understand the overall stewardship model | QSM v1.0.1 |
+| Understand the overall stewardship model | QSM v1.1.0 |
 | Implement personal stewardship (SELF context) | THRIVE v1.1.0 |
-| Understand the full operating architecture | QSM-ARCH v1.0 |
-| Build a conformant AI agent for this system | QSM-FAI v1.0.1 |
-| Understand audit, governance, and change control | TSS v1.1.1 |
-| Implement a different context type | QSM v1.0.1 + this overview |
+| Understand the full operating architecture | QSM-ARCH v1.2.0 |
+| Build a conformant AI agent for this system | QSM-FAI v1.3.0 |
+| Understand audit, governance, and change control | TSS v1.2.0 |
+| Implement a different context type | QSM v1.1.0 + this overview |
 
 TSS is the normative authority — when specifications conflict, TSS governs. QSM is the conceptual foundation everything else builds on. Context-specific specs (THRIVE and future equivalents) depend on both.
 
@@ -200,7 +200,7 @@ The three orienting questions map onto the layers as follows:
 
 Five cross-cutting planes apply across all layers regardless of context: **Lifecycle State**, **Ownership**, **Versioning and Provenance**, **Metrics and Thresholds**, and **Security and Privacy**. Every object in a conformant implementation carries these properties.
 
-For the full layer and engine specification, see QSM-ARCH v1.0.
+For the full layer and engine specification, see QSM-ARCH v1.2.0.
 
 ---
 
@@ -333,19 +333,19 @@ These terms are used consistently across all specifications. When a specificatio
 **Recommended reading order:**
 
 1. **QSM-OVERVIEW v1.0** (this document) — conceptual orientation
-2. **QSM v1.0.1** — core ontology and stewardship logic
-3. **THRIVE v1.1.0** (if SELF context) and/or **QSM-ARCH v1.0** — context layer and operating model
-4. **QSM-FAI v1.0.1** (if building or governing AI agents)
-5. **TSS v1.1.1** — normative umbrella, conformance, and audit
+2. **QSM v1.1.0** — core ontology and stewardship logic
+3. **THRIVE v1.1.0** (if SELF context) and/or **QSM-ARCH v1.2.0** — context layer and operating model
+4. **QSM-FAI v1.3.0** (if building or governing AI agents)
+5. **TSS v1.2.0** — normative umbrella, conformance, and audit
 
 **If you are implementing QSM for the first time:**
-Follow the reading order above. Start here, then QSM v1.0.1. If your context is SELF, read THRIVE v1.1.0 next. If you are building an agentic system, read QSM-FAI v1.0.1. When you are ready to structure your implementation, read QSM-ARCH v1.0.
+Follow the reading order above. Start here, then QSM v1.1.0. If your context is SELF, read THRIVE v1.1.0 next. If you are building an agentic system, read QSM-FAI v1.3.0. When you are ready to structure your implementation, read QSM-ARCH v1.2.0.
 
 **If you are writing a tool or system that implements QSM:**
-Read this document for conceptual orientation, then QSM-ARCH v1.0 for the operating model, then the machine-readable schemas in the `schemas/` directory. The OWL ontology (`Ontology/qsm-ontology-v3.ttl`) is the authoritative vocabulary.
+Read this document for conceptual orientation, then QSM-ARCH v1.2.0 for the operating model, then the machine-readable schemas in the `schemas/` directory. The OWL ontology (`ontology/qsm-ontology-v4.ttl`) is the authoritative vocabulary.
 
 **If you are an AI agent operating within a QSM context:**
-Read QSM-FAI v1.0.1 for your governing rules. Treat the SelfContext or equivalent context declaration as your primary input. Do not act outside declared scope. Escalate to the steward when you reach the boundary of your authority. The core vocabulary in this document defines every term you will encounter.
+Read QSM-FAI v1.3.0 for your governing rules. Treat the SelfContext or equivalent context declaration as your primary input. Do not act outside declared scope. Escalate to the steward when you reach the boundary of your authority. The core vocabulary in this document defines every term you will encounter.
 
 **If you are reviewing the specifications for feedback:**
 Read this document and the spec you are reviewing. Evaluate: Does the spec answer the three questions clearly for its context type? Are the conformance rules testable? Is the vocabulary consistent with the core terms above? Where is the spec ambiguous or where does it assume knowledge the reader may not have?

@@ -7,6 +7,25 @@ bundle.
 
 ## [Unreleased]
 
+### Errata
+
+Vocabulary and pointer corrections, applied to the current spec files only. No spec file is renamed
+or version-bumped, no schema changes, no normative requirement is added, removed, or tightened, and
+existing conformance claims remain valid. Files under earlier version numbers are left as published.
+
+- **"Layer" now refers only to the eight operating layers (L1 to L8).** The three structural
+  groupings in QSM §4 (ontology, needs and values, relationship and action) are now called
+  **domains**, and §4 says that domains are not layers. The matching wording in QSM §6.1 (QSM_META),
+  QSM-FAI §1.3 and the QSM_META note, and `glossary.md` follows. Section numbers are unchanged;
+  heading anchors in QSM §4 change.
+- **CHARTER authority wording** (QSM §6.1 example list, `specs/QSM-GLOSSARY.md`): "a defined steward
+  or leadership" now reads "a defined steward or named co-stewards with a stated tiebreak".
+- **`specs/QSM-OVERVIEW-v1.0.md` version pointers** now name the current files: TSS v1.2.0, QSM
+  v1.1.0, QSM-ARCH v1.2.0, QSM-FAI v1.3.0, and `ontology/qsm-ontology-v4.ttl`.
+
+Specs with text changes: QSM (v1.1.0), QSM-FAI (v1.3.0), QSM-GLOSSARY, QSM-OVERVIEW. Unchanged:
+TSS, THRIVE, QSM-ARCH.
+
 ### To do before the next release
 
 - Sharpen the "first open standard" claim in README line 3 per `work-system/handoffs/cursor-prompt-sharpen-fai-claim-2026-07-07.md` (the proposed wording is in that prompt; the v1.2.1 release it was written for can no longer be cut).

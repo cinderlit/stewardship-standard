@@ -132,7 +132,7 @@ This specification does NOT govern:
 
 ### 1.3 Relationship to QSM
 
-QSM defines the ontology, needs/values layer, and relationship graph.
+QSM defines the ontology, needs/values domain, and relationship graph.
 QSM-FAI defines how agents read from, act within, and write back to that graph — subject to
 fiduciary constraints.
 
@@ -782,7 +782,7 @@ Regardless of delegation scope, a QSM-FAI-conformant agent MUST NOT:
 - **PROHIB-05:** Override a steward's explicit rejection of a prior recommendation on the same
   entity without a new rationale citing changed conditions
 - **PROHIB-06 *(added v1.1.0):*** Hold or act under a FiduciaryContext whose `context_type` is
-  `QSM_META` (QSM §6.1). QSM_META represents the governance/ontology layer itself, not a
+  `QSM_META` (QSM §6.1). QSM_META represents the governance/ontology domain itself, not a
   stewarded entity, and per QSM-META-01 MUST NOT be treated as an actionable Entity Set.
 - **PROHIB-07 *(added v1.2.0):*** Declare, authorize, or effect the availability
   transition of a human steward where that transition activates the agent's own

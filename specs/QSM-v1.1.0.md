@@ -141,13 +141,14 @@ QSM treats responsibility as active, relational, and ongoing rather than purely 
 
 ---
 
-## 4. Structural Layers
+## 4. Structural Domains
 
-QSM is composed of three core layers.
+QSM is composed of three core domains. These domains are not layers: "layer" refers only to the
+eight operating layers (L1 to L8) defined in QSM-ARCH.
 
-### 4.1 Ontology layer
+### 4.1 Ontology domain
 
-The ontology layer defines the entities, roles, relationships, and context boundaries in a
+The ontology domain defines the entities, roles, relationships, and context boundaries in a
 stewardship domain.
 
 Typical ontology elements include:
@@ -158,9 +159,9 @@ Typical ontology elements include:
 - Relationships and dependencies.
 - Constraints and permissions.
 
-### 4.2 Needs and values layer
+### 4.2 Needs and values domain
 
-The needs and values layer defines what matters to the people and systems in the context.
+The needs and values domain defines what matters to the people and systems in the context.
 This includes:
 - Needs.
 - Values.
@@ -210,9 +211,9 @@ This subsection is informative rather than normative: it names a real, recurring
 implementers are not left to invent framework selection independently, without requiring any
 specific framework or formula for conformance.
 
-### 4.3 Relationship and action layer
+### 4.3 Relationship and action domain
 
-The relationship layer describes how entities depend on one another and what actions arise
+The relationship domain describes how entities depend on one another and what actions arise
 from those dependencies. It supports:
 - Delegation.
 - Coordination.
@@ -258,10 +259,10 @@ A declaration that lacks boundary definition is incomplete and SHOULD be treated
 - **SELF** — personal well-being, executive function, habits, and life maintenance.
 - **HEARTH** — home and household stewardship.
 - **ESTATE** — stewardship of a property or asset, single-property through portfolio scale. Continuously active and structural (maintenance, systems, compliance, financial performance). Held by one or more identified stewards (an owner or co-owners); **does not contain other contexts**. Extends HEARTH: where HEARTH is a lived-in household, ESTATE is property/asset stewardship.
-- **CHARTER** — organizational governance or leadership context, authority held by a defined steward or leadership.
+- **CHARTER** — organizational governance or leadership context, authority held by a defined steward or named co-stewards with a stated tiebreak.
 - **CREST** — a governance context whose authority is **distributed** across a board, collective, or community rather than held by a single steward (e.g. an HOA board, a civic organization). CREST is the distributed-authority variant of CHARTER. CREST is distinguished from ESTATE by the **nature of the entity**: CREST governs a *collective/community*, ESTATE stewards an *asset*. (Scale and cyclicality are not the discriminator.)
 - **QSM_META** *(added v1.1.0)* — a singleton, non-steward-owned context representing the
-  governance/ontology layer itself (rules, templates, cross-context policy) rather than a
+  governance/ontology domain itself (rules, templates, cross-context policy) rather than a
   stewarded entity. A QSM_META context MUST NOT be duplicated via the template mechanism in
   §6.2 and MUST NOT be assigned a `stewards` value, since it does not represent a stewarded
   domain — see `QSM-NF`-adjacent rule **QSM-META-01** below.
