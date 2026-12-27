@@ -23,8 +23,26 @@ existing conformance claims remain valid. Files under earlier version numbers ar
 - **`specs/QSM-OVERVIEW-v1.0.md` version pointers** now name the current files: TSS v1.2.0, QSM
   v1.1.0, QSM-ARCH v1.2.0, QSM-FAI v1.3.0, and `ontology/qsm-ontology-v4.ttl`.
 
-Specs with text changes: QSM (v1.1.0), QSM-FAI (v1.3.0), QSM-GLOSSARY, QSM-OVERVIEW. Unchanged:
-TSS, THRIVE, QSM-ARCH.
+- **Contexts never nest** (`specs/QSM-OVERVIEW-v1.0.md`, HEARTH): the text that put SELF contexts
+  inside a HEARTH now says a HEARTH links to its members' SELFs through membership.
+- **ESTATE wording** (QSM §6.1, `specs/QSM-GLOSSARY.md`, QSM-OVERVIEW, `glossary.md`): a property
+  or physical asset kept up over time, from one house to a portfolio, which extends a HEARTH when it
+  is the home lived in and stands alone otherwise. A business that owns property is a CHARTER; the
+  property is the ESTATE.
+- **CHARTER and CREST** (QSM §6.1): one explanatory sentence on how their tiebreak authority differs.
+- **LOCUS names the phase only.** "LOCUS document ID" and "fully populated LOCUS" in QSM-FAI and
+  `glossary.md` now say steward profile.
+- **"The three QSM domains"** is named in QSM §4, to keep them distinct from THRIVE's world domains.
+- **Stale cross-spec version pointers** corrected in QSM, TSS, THRIVE, QSM-ARCH, QSM-FAI,
+  QSM-LAYER-MATRIX and QSM-GLOSSARY.
+- **Overview diagram** redrawn as `specs/assets/qsm-conceptual-overview.svg` with the QSM-ARCH v1.2.0
+  layer names; QSM-OVERVIEW points to it, and its remaining old layer names are corrected. The PNG is
+  left in place for outside references and is out of date.
+- **Ontology** `ontology/qsm-ontology-v4.ttl` regenerated: the QSM_META definition says "domain".
+
+Specs with text changes: QSM (v1.1.0), QSM-FAI (v1.3.0), TSS (v1.2.0), THRIVE (v1.1.0), QSM-ARCH
+(v1.2.0), QSM-GLOSSARY, QSM-OVERVIEW, QSM-LAYER-MATRIX. TSS, THRIVE, QSM-ARCH and QSM-LAYER-MATRIX
+change version pointers only.
 
 ### To do before the next release
 

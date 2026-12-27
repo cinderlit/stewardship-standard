@@ -43,7 +43,7 @@ qsm:ESTATE a owl:Class ; rdfs:subClassOf qsm:StewardedContext ; rdfs:label "Esta
     rdfs:subClassOf qsm:HEARTH ;
     rdfs:comment "Property/asset stewardship, single-property through portfolio scale. Held by identified steward(s). Does not contain other contexts. Canonical example: 14143. Authority: owner_or_co_owners." .
 qsm:QSM_META a owl:Class ; rdfs:subClassOf qsm:Context ; rdfs:label "QSM-Meta" ;
-    rdfs:comment "Singleton, non-steward-owned governance context representing the standard/ontology layer itself. Excluded from the 5-type stewarded count. Authority: none_singleton." .
+    rdfs:comment "Singleton, non-steward-owned governance context representing the standard/ontology domain itself. Excluded from the 5-type stewarded count. Authority: none_singleton." .
 
 # ===== SECTION 3: OBJECT PROPERTIES =====
 qsm:partOf a owl:ObjectProperty, owl:TransitiveProperty ; rdfs:label "part of" ;

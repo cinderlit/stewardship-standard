@@ -24,7 +24,7 @@ noted. In case of conflict, the cited spec governs.
 | **Escalation Outbox** | A standing, queryable collection of unresolved escalations awaiting steward attention, classified under the Escalation Taxonomy. *Added v1.1.0.* | QSM-FAI |
 | **Fiduciary Context (FC)** | A formally declared stewardship scope and an agent's "license to act"; required before any agent may act. | QSM-FAI |
 | **Fiduciary Duty** | The legal and ethical obligations of care, loyalty, and disclosure owed by an agent to a principal. | QSM-FAI |
-| **Hardened Context** | A context with a fully populated LOCUS, a validated ATLAS, and at least one TENURE cycle. HEARTH is the first. | QSM-FAI |
+| **Hardened Context** | A context with a fully populated steward profile, a validated ATLAS, and at least one TENURE cycle. HEARTH is the first. | QSM-FAI |
 | **HEARTH** | The Quantified Home context; the first hardened context and the normative reference implementation for the stack. | QSM-FAI, TSS |
 | **Load** | The total burden of obligations, tasks, and emotional or cognitive demand on a Self. | THRIVE |
 | **Need** | A condition required for stability, flourishing, wellbeing, or safe operation. | QSM, TSS, THRIVE |
@@ -52,7 +52,7 @@ noted. In case of conflict, the cited spec governs.
 |------|---------|--------|
 | **SELF** | Personal wellbeing, executive function, habits, life maintenance (see THRIVE). | QSM, TSS, THRIVE |
 | **HEARTH** | Home and household stewardship; first hardened context. | QSM, TSS |
-| **ESTATE** | Multi-property or portfolio-scale stewardship. | QSM, TSS |
+| **ESTATE** | Stewardship of a property or physical asset kept up over time, from one house to a portfolio. Extends a HEARTH when it is the home lived in, and stands alone otherwise. A business that owns property is a CHARTER; the property is the ESTATE. | QSM, TSS |
 | **CHARTER** | Organizational governance or leadership context. | QSM, TSS |
 | **CREST** | Recurring, seasonal, or episodic responsibility context — distinguished from ESTATE by shape (cyclical/dormant-between-cycles), not scale. | QSM, TSS |
 | **QSM_META** | Singleton, non-steward-owned governance context representing the standard/ontology domain itself, not a stewarded entity. Not a valid target for agent action. *Added v1.1.0.* | QSM, TSS, QSM-FAI |

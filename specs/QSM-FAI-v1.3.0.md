@@ -160,7 +160,7 @@ target for agent action — see PROHIB-06.
 | **Recommendation** | An agent output that proposes but does not execute an action |
 | **Rationale** | A machine-readable justification linking an action to one or more QSM model elements |
 | **TENURE Record** | A timestamped audit log entry attached to an entity or action |
-| **Hardened Context** | A context with a fully populated LOCUS, a validated ATLAS, and at least one TENURE cycle |
+| **Hardened Context** | A context with a fully populated steward profile, a validated ATLAS, and at least one TENURE cycle |
 | **Escalation Outbox** *(added v1.1.0)* | A standing, queryable collection of unresolved escalations awaiting steward attention (see §4.3) |
 | **Track Record** *(added v1.1.0)* | An optional, rolling summary of a delegate's accepted/rejected/superseded outcome history (see §3.3) |
 | **Backup Steward** *(added v1.2.0)* | A human or agent designated to assume bounded operational authority for a steward's scope upon continuity activation (see §3.4) |
@@ -203,7 +203,7 @@ any action. This object is the agent's "license to act."
       }
     }
   ],
-  "entity_set_ref": "string — reference to LOCUS document ID",
+  "entity_set_ref": "string — reference to steward profile ID",
   "atlas_ref": "string — reference to ATLAS document ID",
   "tenure_log_ref": "string — reference to active TENURE log",
   "constraints": {
@@ -829,10 +829,10 @@ Regardless of delegation scope, a QSM-FAI-conformant agent MUST NOT:
 | **TSS v1.2.0** | The Stewardship Standard; normative open standard QSM-FAI implements |
 | **THRIVE v1.1.0** | Human wellness and Self context layer; informs occupant need modeling in HEARTH |
 | **QSM-ARCH v1.2.0** | Layer and engine operating model; steward availability and continuity designation |
-| **QSM-FAI v1.2.0** | This document |
+| **QSM-FAI v1.3.0** | This document |
 
 ---
 
-*QSM-FAI v1.2.0 — Quantified Stewardship Model: Fiduciary AI Interface*
+*QSM-FAI v1.3.0 — Quantified Stewardship Model: Fiduciary AI Interface*
 *© 2026 Caitlin Stokes / Cinderlit — CC BY 4.0*
 *First published: 2026-05-28 · Amended: 2026-07-06*

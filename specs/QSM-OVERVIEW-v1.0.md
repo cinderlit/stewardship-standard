@@ -22,9 +22,9 @@ The Quantified Stewardship Model (QSM) provides that structure. It is a domain-a
 
 ## At a glance
 
-![Quantified Stewardship Model — three questions, eight layers, five contexts](assets/qsm-conceptual-overview.png)
+![Quantified Stewardship Model: eight layers grouped by three questions. Purpose: L1 Intent, L2 Governance. Awareness: L3 Intake, L6 Observation, L7 Signal. Action: L4 Memory, L5 Practice, L8 Adaptation.](assets/qsm-conceptual-overview.svg)
 
-*The diagram summarizes the model: three orienting questions, eight implementation layers, five context types (each with its own needs framework), cross-cutting planes, and the specification stack below.*
+*The diagram shows the eight implementation layers grouped by the three orienting questions, with the cross-cutting planes and five context types that apply to them.*
 
 ---
 
@@ -50,7 +50,7 @@ A running stewardship system needs to know its current state. What signals are a
 
 This is the real-time awareness layer. It is not just about problems — it includes positive signals, completed work, and the routine pulse of a healthy system. The goal is legibility: anyone responsible for the context should be able to look and understand what is going on without digging for information.
 
-*This question is answered by:* intake and capture processes, observation and monitoring, and the dashboard and signal layer.
+*This question is answered by:* intake and capture processes, observation and monitoring, and the Signal layer.
 
 ---
 
@@ -58,7 +58,7 @@ This is the real-time awareness layer. It is not just about problems — it incl
 
 Acting on what is known, and learning from the results. This includes the work of stewardship — the tasks, routines, decisions, and interventions that keep things functioning — and the reflection that turns experience into improvement. A system that acts but does not learn will keep repeating the same responses to the same problems. A system that learns but does not act accumulates insight without effect.
 
-*This question is answered by:* the execution layer, the knowledge and memory layer, and the feedback and learning layer.
+*This question is answered by:* the Memory, Practice, and Adaptation layers.
 
 ---
 
@@ -88,7 +88,7 @@ THRIVE v1.1.0 also requires SELF implementations to declare **world domains** �
 
 **What is being stewarded:** A shared living space and the people, systems, and relationships within it.
 
-The HEARTH context covers household coordination — home maintenance, shared finances, caregiving arrangements, domestic routines, and the logistics of shared life. It may be managed by a single person or shared across a partnership. The unit of analysis is the household as a functioning system, not the individuals in it (those are SELF contexts nested within it).
+The HEARTH context covers household coordination — home maintenance, shared finances, caregiving arrangements, domestic routines, and the logistics of shared life. It may be managed by a single person or shared across a partnership. The unit of analysis is the household as a functioning system, not the individuals in it. Each member may have their own SELF context. Contexts never nest: a HEARTH links to its members' SELFs through membership.
 
 The needs framework for HEARTH is the **Building Performance Hierarchy** — a five-level model treating the home as a functional system where physical integrity and safety must be established before comfort and responsiveness can be meaningfully addressed.
 
@@ -96,9 +96,9 @@ The needs framework for HEARTH is the **Building Performance Hierarchy** — a f
 
 ### ESTATE — Property stewardship
 
-**What is being stewarded:** A property or portfolio of properties, with their physical systems, occupants, finances, and obligations.
+**What is being stewarded:** A property or physical asset kept up over time, from one house to a portfolio, with its physical systems, occupants, finances, and obligations.
 
-The ESTATE context covers property management at a level of complexity beyond a primary household — multiple units, tenants or occupants, vendor relationships, compliance requirements, and investment considerations. The steward is accountable not just for the physical condition of the property but for the health and experience of people who live or work in it.
+The ESTATE context covers the property itself: its units, tenants or occupants, vendor relationships, compliance requirements, and investment considerations. It extends a HEARTH when it is the home lived in, and stands alone otherwise. A business that owns property is a CHARTER; the property is the ESTATE. The steward is accountable not just for the physical condition of the property but for the health and experience of people who live or work in it.
 
 The needs framework for ESTATE is the **WELL Building Standard** — ten parallel domains (Air, Water, Nourishment, Light, Movement, Thermal Comfort, Sound, Materials, Mind, Community) that operate simultaneously and treat the built environment as a health-delivery system.
 

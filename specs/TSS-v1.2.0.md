@@ -10,7 +10,7 @@
 **DOI:** [10.5281/zenodo.20436569](https://doi.org/10.5281/zenodo.20436569)
 **Published:** 2026-05-28
 **Amended:** 2026-06-22 (v1.2.0 — see `CHANGELOG.md`)
-**Dependent Specs:** QSM v1.1.0, THRIVE v1.1.0, QSM-FAI v1.1.0
+**Dependent Specs:** QSM v1.1.0, THRIVE v1.1.0, QSM-FAI v1.3.0
 
 ---
 
@@ -672,7 +672,7 @@ A conformance claim MUST specify:
 | **QSM v1.1.0** | Ontology and modeling foundation |
 | **TSS v1.2.0** | Normative umbrella standard |
 | **THRIVE v1.1.0** | Self and wellness context layer |
-| **QSM-FAI v1.1.0** | Fiduciary AI interface for context-bound action |
+| **QSM-FAI v1.3.0** | Fiduciary AI interface for context-bound action |
 
 ---
 
@@ -758,7 +758,7 @@ A submission-ready TSS package SHOULD include:
 - TSS v1.2.0 specification (this document).
 - QSM v1.1.0 specification.
 - THRIVE v1.1.0 specification.
-- QSM-FAI v1.1.0 specification.
+- QSM-FAI v1.3.0 specification.
 - A schemas/ directory with the reference JSON schemas (six core TSS schemas as of v1.2.0).
 - One sample context bundle (e.g., HEARTH or SELF) in JSON.
 - One sample conformance claim in JSON.
@@ -772,7 +772,7 @@ stewardship-stack/
 ├── specs/
 │   ├── QSM-v1.1.0.md
 │   ├── THRIVE-v1.1.0.md
-│   ├── QSM-FAI-v1.1.0.md
+│   ├── QSM-FAI-v1.3.0.md
 │   └── TSS-v1.2.0.md
 ├── schemas/
 │   ├── context.schema.json

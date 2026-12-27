@@ -6,7 +6,7 @@
 **Maintainer:** Caitlin · Excentropy  
 **License:** CC BY 4.0  
 **Published:** 2026-06-25  
-**Dependent Specs:** QSM v1.0, THRIVE v1.1, TSS v1.1, QSM-ARCH v1.0, QSM-FAI v1.0
+**Dependent Specs:** QSM v1.1.0, THRIVE v1.1.0, TSS v1.2.0, QSM-ARCH v1.2.0, QSM-FAI v1.3.0
 
 ---
 
@@ -30,7 +30,7 @@ For normative requirements, see the relevant spec document cited in each entry.
 
 **CREST** — a governance context with authority distributed across a board/collective/community; the distributed-authority variant of CHARTER (e.g. an HOA). (QSM)
 
-**ESTATE** — stewardship of a property or asset (single-property through portfolio scale), held by identified stewards, containing no other contexts. Extends HEARTH. (QSM)
+**ESTATE** — stewardship of a property or physical asset kept up over time, from one house to a portfolio, held by identified stewards, containing no other contexts. Extends a HEARTH when it is the home lived in, and stands alone otherwise. A business that owns property is a CHARTER; the property is the ESTATE. (QSM)
 
 **HEARTH** — a lived-in household: one or more stewards sharing household systems and operations. (QSM)
 

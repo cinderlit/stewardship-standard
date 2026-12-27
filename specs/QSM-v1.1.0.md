@@ -10,7 +10,7 @@
 **DOI:** [10.5281/zenodo.20436569](https://doi.org/10.5281/zenodo.20436569)
 **Published:** 2026-05-28
 **Amended:** 2026-06-22 (v1.1.0 — see `CHANGELOG.md`)
-**Related Specs:** TSS v1.2.0, THRIVE v1.1.0, QSM-FAI v1.1.0
+**Related Specs:** TSS v1.2.0, THRIVE v1.1.0, QSM-FAI v1.3.0
 
 ---
 
@@ -143,7 +143,7 @@ QSM treats responsibility as active, relational, and ongoing rather than purely 
 
 ## 4. Structural Domains
 
-QSM is composed of three core domains. These domains are not layers: "layer" refers only to the
+QSM is composed of three core domains, the three QSM domains (distinct from THRIVE's world domains). These domains are not layers: "layer" refers only to the
 eight operating layers (L1 to L8) defined in QSM-ARCH.
 
 ### 4.1 Ontology domain
@@ -258,9 +258,9 @@ A declaration that lacks boundary definition is incomplete and SHOULD be treated
 
 - **SELF** — personal well-being, executive function, habits, and life maintenance.
 - **HEARTH** — home and household stewardship.
-- **ESTATE** — stewardship of a property or asset, single-property through portfolio scale. Continuously active and structural (maintenance, systems, compliance, financial performance). Held by one or more identified stewards (an owner or co-owners); **does not contain other contexts**. Extends HEARTH: where HEARTH is a lived-in household, ESTATE is property/asset stewardship.
+- **ESTATE** — stewardship of a property or physical asset kept up over time, from one house to a portfolio. Continuously active and structural (maintenance, systems, compliance, financial performance). Held by one or more identified stewards (an owner or co-owners); **does not contain other contexts**. Extends a HEARTH when it is the home lived in, and stands alone otherwise: HEARTH is the life lived in a home, ESTATE is the property itself. A business that owns property is a CHARTER; the property is the ESTATE.
 - **CHARTER** — organizational governance or leadership context, authority held by a defined steward or named co-stewards with a stated tiebreak.
-- **CREST** — a governance context whose authority is **distributed** across a board, collective, or community rather than held by a single steward (e.g. an HOA board, a civic organization). CREST is the distributed-authority variant of CHARTER. CREST is distinguished from ESTATE by the **nature of the entity**: CREST governs a *collective/community*, ESTATE stewards an *asset*. (Scale and cyclicality are not the discriminator.)
+- **CREST** — a governance context whose authority is **distributed** across a board, collective, or community rather than held by a single steward (e.g. an HOA board, a civic organization). CREST is the distributed-authority variant of CHARTER. CREST is distinguished from ESTATE by the **nature of the entity**: CREST governs a *collective/community*, ESTATE stewards an *asset*. (Scale and cyclicality are not the discriminator.) CHARTER co-stewards share one decision line and a stated tiebreak; CREST has no single tiebreak, and authority stays with its members or board.
 - **QSM_META** *(added v1.1.0)* — a singleton, non-steward-owned context representing the
   governance/ontology domain itself (rules, templates, cross-context policy) rather than a
   stewarded entity. A QSM_META context MUST NOT be duplicated via the template mechanism in
@@ -410,7 +410,7 @@ A QSM implementation MAY claim conformance if it satisfies the following:
 | **QSM v1.1.0** | Core ontology and methodology |
 | **TSS v1.2.0** | The broader stewardship standard and normative implementation layer |
 | **THRIVE v1.1.0** | Self and wellness subcontext |
-| **QSM-FAI v1.1.0** | Fiduciary AI interface for acting within QSM contexts |
+| **QSM-FAI v1.3.0** | Fiduciary AI interface for acting within QSM contexts |
 
 ---
 
@@ -496,7 +496,7 @@ This appendix clarifies how QSM relates to the broader standard stack.
 | QSM v1.1.0 | Ontology and methodology | Base layer |
 | THRIVE v1.1.0 | Self and wellness context | Supplies the human-centered context for self stewardship |
 | TSS v1.2.0 | Stewardship standard | Governs conformance, records, and interoperable structure |
-| QSM-FAI v1.1.0 | Fiduciary AI interface | Constrains agent behavior within QSM contexts |
+| QSM-FAI v1.3.0 | Fiduciary AI interface | Constrains agent behavior within QSM contexts |
 
 QSM implementations MAY reference THRIVE-specific need sets when the declared context is SELF.
 QSM implementations MUST defer to TSS for conformance language and audit requirements.

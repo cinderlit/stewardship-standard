@@ -10,7 +10,7 @@
 **DOI:** [10.5281/zenodo.20436569](https://doi.org/10.5281/zenodo.20436569)
 **Published:** 2026-05-28
 **Amended:** 2026-06-22 (v1.1.0 — see `CHANGELOG.md`)
-**Dependent Specs:** QSM v1.1.0, TSS v1.2.0, QSM-FAI v1.1.0
+**Dependent Specs:** QSM v1.1.0, TSS v1.2.0, QSM-FAI v1.3.0
 
 ---
 
@@ -448,7 +448,7 @@ A system MAY claim conformance if it satisfies the following.
 | **QSM v1.1.0** | Core ontology and stewardship model |
 | **TSS v1.2.0** | Normative umbrella and audit framework |
 | **THRIVE v1.1.0** | Self and wellness context layer |
-| **QSM-FAI v1.1.0** | Fiduciary AI interface for acting within the stack |
+| **QSM-FAI v1.3.0** | Fiduciary AI interface for acting within the stack |
 
 THRIVE MAY serve as the SELF context type within QSM.
 THRIVE MUST be governed by the conformance and record rules of TSS.
