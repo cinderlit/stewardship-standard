@@ -23,8 +23,10 @@ existing conformance claims remain valid. Files under earlier version numbers ar
 - **`specs/QSM-OVERVIEW-v1.0.md` version pointers** now name the current files: TSS v1.2.0, QSM
   v1.1.0, QSM-ARCH v1.2.0, QSM-FAI v1.3.0, and `ontology/qsm-ontology-v4.ttl`.
 
-- **Contexts never nest** (`specs/QSM-OVERVIEW-v1.0.md`, HEARTH): the text that put SELF contexts
-  inside a HEARTH now says a HEARTH links to its members' SELFs through membership.
+- **Contexts never nest** (QSM §6.1; `specs/QSM-OVERVIEW-v1.0.md`, HEARTH): QSM §6.1 now says so
+  directly (a HEARTH can hold several SELFs as members, and an ESTATE can be linked to the HEARTH
+  that lives in it, but no context sits inside another). In QSM-OVERVIEW, the text that put SELF
+  contexts inside a HEARTH now says a HEARTH links to its members' SELFs through membership.
 - **ESTATE wording** (QSM §6.1, `specs/QSM-GLOSSARY.md`, QSM-OVERVIEW, `glossary.md`): a property
   or physical asset kept up over time, from one house to a portfolio, which extends a HEARTH when it
   is the home lived in and stands alone otherwise. A business that owns property is a CHARTER; the

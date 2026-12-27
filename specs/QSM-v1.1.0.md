@@ -256,6 +256,9 @@ A declaration that lacks boundary definition is incomplete and SHOULD be treated
 
 ### 6.1 Example Context Types
 
+Contexts never nest. A HEARTH can hold several SELFs as members, and an ESTATE can be linked to the
+HEARTH that lives in it, but no context sits inside another.
+
 - **SELF** — personal well-being, executive function, habits, and life maintenance.
 - **HEARTH** — home and household stewardship.
 - **ESTATE** — stewardship of a property or physical asset kept up over time, from one house to a portfolio. Continuously active and structural (maintenance, systems, compliance, financial performance). Held by one or more identified stewards (an owner or co-owners); **does not contain other contexts**. Extends a HEARTH when it is the home lived in, and stands alone otherwise: HEARTH is the life lived in a home, ESTATE is the property itself. A business that owns property is a CHARTER; the property is the ESTATE.
