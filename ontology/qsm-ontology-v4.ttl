@@ -64,6 +64,16 @@ qsm:feralRegisterOf a owl:ObjectProperty ; rdfs:label "feral register of" .
 qsm:prospectiveParentOf a owl:ObjectProperty ; rdfs:label "prospective parent of" .
 qsm:peerOf a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "peer of" .
 qsm:instanceOf a owl:ObjectProperty ; rdfs:label "instance of" .
+# context links (optional, never nesting)
+qsm:stewardedBy a owl:ObjectProperty ; rdfs:label "stewarded by" ;
+    rdfs:domain qsm:ESTATE ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( qsm:SELF qsm:HEARTH qsm:CHARTER ) ] ;
+    rdfs:comment "who is accountable for the property" .
+qsm:homeOf a owl:ObjectProperty ; rdfs:label "home of" ;
+    rdfs:domain qsm:ESTATE ;
+    rdfs:range qsm:HEARTH ;
+    rdfs:comment "the HEARTH that lives there, at most one at a time" .
+qsm:ESTATE rdfs:subClassOf [ a owl:Restriction ; owl:onProperty qsm:homeOf ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] .
 
 # ===== SECTION 4: DATA PROPERTIES =====
 qsm:status a owl:DatatypeProperty ; rdfs:range xsd:string .
