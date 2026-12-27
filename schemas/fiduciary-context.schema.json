@@ -42,7 +42,7 @@
         }
       }
     },
-    "entity_set_ref": { "type": "string", "description": "Reference to LOCUS document ID." },
+    "entity_set_ref": { "type": "string", "description": "Reference to steward profile ID." },
     "atlas_ref": { "type": "string", "description": "Reference to ATLAS document ID." },
     "tenure_log_ref": { "type": "string", "description": "Reference to active TENURE log." },
     "constraints": {

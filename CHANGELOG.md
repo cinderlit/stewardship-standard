@@ -10,7 +10,7 @@ bundle.
 ### Errata
 
 Vocabulary and pointer corrections, applied to the current spec files only. No spec file is renamed
-or version-bumped, no schema changes, no normative requirement is added, removed, or tightened, and
+or version-bumped, no schema structure or validation changes, no normative requirement is added, removed, or tightened, and
 existing conformance claims remain valid. Files under earlier version numbers are left as published.
 
 - **"Layer" now refers only to the eight operating layers (L1 to L8).** The three structural
@@ -33,7 +33,8 @@ existing conformance claims remain valid. Files under earlier version numbers ar
   property is the ESTATE.
 - **CHARTER and CREST** (QSM §6.1): one explanatory sentence on how their tiebreak authority differs.
 - **LOCUS names the phase only.** "LOCUS document ID" and "fully populated LOCUS" in QSM-FAI and
-  `glossary.md` now say steward profile.
+  `glossary.md` now say steward profile, as does the `entity_set_ref` description in both
+  FiduciaryContext schemas (description text only; no property, type or validation change).
 - **"The three QSM domains"** is named in QSM §4, to keep them distinct from THRIVE's world domains.
 - **Stale cross-spec version pointers** corrected in QSM, TSS, THRIVE, QSM-ARCH, QSM-FAI,
   QSM-LAYER-MATRIX and QSM-GLOSSARY.
