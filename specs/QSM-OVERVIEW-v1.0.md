@@ -98,7 +98,7 @@ The needs framework for HEARTH is the **Building Performance Hierarchy** — a f
 
 **What is being stewarded:** A property or physical asset kept up over time, from one house to a portfolio, with its physical systems, occupants, finances, and obligations.
 
-The ESTATE context covers the property itself: its units, tenants or occupants, vendor relationships, compliance requirements, and investment considerations. It extends a HEARTH when it is the home lived in, and stands alone otherwise. A business that owns property is a CHARTER; the property is the ESTATE. The steward is accountable not just for the physical condition of the property but for the health and experience of people who live or work in it.
+The ESTATE context covers the property itself: its units, tenants or occupants, vendor relationships, compliance requirements, and investment considerations. HEARTH and ESTATE are sibling context types. It carries two optional links, neither of which is nesting: it is stewarded by whoever is accountable for the property (a SELF, HEARTH, or CHARTER), and it can be the home of one HEARTH at a time. A business that owns property is a CHARTER; the property is the ESTATE. The steward is accountable not just for the physical condition of the property but for the health and experience of people who live or work in it.
 
 The needs framework for ESTATE is the **WELL Building Standard** — ten parallel domains (Air, Water, Nourishment, Light, Movement, Thermal Comfort, Sound, Materials, Mind, Community) that operate simultaneously and treat the built environment as a health-delivery system.
 

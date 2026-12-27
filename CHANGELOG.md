@@ -28,9 +28,15 @@ existing conformance claims remain valid. Files under earlier version numbers ar
   that lives in it, but no context sits inside another). In QSM-OVERVIEW, the text that put SELF
   contexts inside a HEARTH now says a HEARTH links to its members' SELFs through membership.
 - **ESTATE wording** (QSM §6.1, `specs/QSM-GLOSSARY.md`, QSM-OVERVIEW, `glossary.md`): a property
-  or physical asset kept up over time, from one house to a portfolio, which extends a HEARTH when it
-  is the home lived in and stands alone otherwise. A business that owns property is a CHARTER; the
-  property is the ESTATE.
+  or physical asset kept up over time, from one house to a portfolio. A business that owns property
+  is a CHARTER; the property is the ESTATE.
+- **ESTATE and HEARTH are sibling context types** (same files, and the ontology). Earlier text and
+  the ontology made ESTATE extend HEARTH; that is withdrawn, because a HEARTH can exist with no
+  ESTATE (a household in a rented home) and an ESTATE with no HEARTH (a property that is rented out).
+  An ESTATE has two optional links, neither of them nesting: `stewardedBy` (who is accountable: SELF,
+  HEARTH, or CHARTER) and `homeOf` (the HEARTH that lives there, at most one at a time).
+- **"Subcontext" removed** (QSM v1.1.0 §6 and §11): the context declaration item now reads "Any
+  linked contexts or exclusions", and THRIVE is described as "the SELF wellness framework".
 - **CHARTER and CREST** (QSM §6.1): one explanatory sentence on how their tiebreak authority differs.
 - **LOCUS names the phase only.** "LOCUS document ID" and "fully populated LOCUS" in QSM-FAI and
   `glossary.md` now say steward profile, as does the `entity_set_ref` description in both
@@ -41,7 +47,9 @@ existing conformance claims remain valid. Files under earlier version numbers ar
 - **Overview diagram** redrawn as `specs/assets/qsm-conceptual-overview.svg` with the QSM-ARCH v1.2.0
   layer names; QSM-OVERVIEW points to it, and its remaining old layer names are corrected. The PNG is
   left in place for outside references and is out of date.
-- **Ontology** `ontology/qsm-ontology-v4.ttl` regenerated: the QSM_META definition says "domain".
+- **Ontology** `ontology/qsm-ontology-v4.ttl` regenerated: the QSM_META definition says "domain", and
+  `qsm:ESTATE` is no longer a subclass of `qsm:HEARTH`. The two links are stated in the ESTATE class
+  comment; they are not declared as OWL object properties.
 
 Specs with text changes: QSM (v1.1.0), QSM-FAI (v1.3.0), TSS (v1.2.0), THRIVE (v1.1.0), QSM-ARCH
 (v1.2.0), QSM-GLOSSARY, QSM-OVERVIEW, QSM-LAYER-MATRIX. TSS, THRIVE, QSM-ARCH and QSM-LAYER-MATRIX

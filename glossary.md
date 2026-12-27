@@ -52,7 +52,7 @@ noted. In case of conflict, the cited spec governs.
 |------|---------|--------|
 | **SELF** | Personal wellbeing, executive function, habits, life maintenance (see THRIVE). | QSM, TSS, THRIVE |
 | **HEARTH** | Home and household stewardship; first hardened context. | QSM, TSS |
-| **ESTATE** | Stewardship of a property or physical asset kept up over time, from one house to a portfolio. Extends a HEARTH when it is the home lived in, and stands alone otherwise. A business that owns property is a CHARTER; the property is the ESTATE. | QSM, TSS |
+| **ESTATE** | Stewardship of a property or physical asset kept up over time, from one house to a portfolio. HEARTH and ESTATE are sibling context types. It carries two optional links, neither of which is nesting: `stewardedBy`, who is accountable for the property (a SELF, HEARTH, or CHARTER), and `homeOf`, the HEARTH that lives there (at most one at a time). A business that owns property is a CHARTER; the property is the ESTATE. | QSM, TSS |
 | **CHARTER** | Organizational governance or leadership context. | QSM, TSS |
 | **CREST** | Recurring, seasonal, or episodic responsibility context — distinguished from ESTATE by shape (cyclical/dormant-between-cycles), not scale. | QSM, TSS |
 | **QSM_META** | Singleton, non-steward-owned governance context representing the standard/ontology domain itself, not a stewarded entity. Not a valid target for agent action. *Added v1.1.0.* | QSM, TSS, QSM-FAI |

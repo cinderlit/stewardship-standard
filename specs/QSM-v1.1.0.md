@@ -250,7 +250,7 @@ A context declaration SHOULD include:
 - The steward or stewards responsible.
 - The scope boundary.
 - The date of declaration.
-- Any relevant subcontexts or exclusions.
+- Any linked contexts or exclusions.
 
 A declaration that lacks boundary definition is incomplete and SHOULD be treated as draft.
 
@@ -261,7 +261,7 @@ HEARTH that lives in it, but no context sits inside another.
 
 - **SELF** — personal well-being, executive function, habits, and life maintenance.
 - **HEARTH** — home and household stewardship.
-- **ESTATE** — stewardship of a property or physical asset kept up over time, from one house to a portfolio. Continuously active and structural (maintenance, systems, compliance, financial performance). Held by one or more identified stewards (an owner or co-owners); **does not contain other contexts**. Extends a HEARTH when it is the home lived in, and stands alone otherwise: HEARTH is the life lived in a home, ESTATE is the property itself. A business that owns property is a CHARTER; the property is the ESTATE.
+- **ESTATE** — stewardship of a property or physical asset kept up over time, from one house to a portfolio. Continuously active and structural (maintenance, systems, compliance, financial performance). Held by one or more identified stewards (an owner or co-owners); **does not contain other contexts**. HEARTH and ESTATE are sibling context types: HEARTH is the life lived in a home, ESTATE is the property itself, and either can exist without the other. It carries two optional links, neither of which is nesting: `stewardedBy`, who is accountable for the property (a SELF, HEARTH, or CHARTER), and `homeOf`, the HEARTH that lives there (at most one at a time). A home you own and live in points both links at your HEARTH; a rental you own points `stewardedBy` at the owning context and has no `homeOf` in your system. A business that owns property is a CHARTER; the property is the ESTATE.
 - **CHARTER** — organizational governance or leadership context, authority held by a defined steward or named co-stewards with a stated tiebreak.
 - **CREST** — a governance context whose authority is **distributed** across a board, collective, or community rather than held by a single steward (e.g. an HOA board, a civic organization). CREST is the distributed-authority variant of CHARTER. CREST is distinguished from ESTATE by the **nature of the entity**: CREST governs a *collective/community*, ESTATE stewards an *asset*. (Scale and cyclicality are not the discriminator.) CHARTER co-stewards share one decision line and a stated tiebreak; CREST has no single tiebreak, and authority stays with its members or board.
 - **QSM_META** *(added v1.1.0)* — a singleton, non-steward-owned context representing the
@@ -412,7 +412,7 @@ A QSM implementation MAY claim conformance if it satisfies the following:
 |---|---|
 | **QSM v1.1.0** | Core ontology and methodology |
 | **TSS v1.2.0** | The broader stewardship standard and normative implementation layer |
-| **THRIVE v1.1.0** | Self and wellness subcontext |
+| **THRIVE v1.1.0** | The SELF wellness framework |
 | **QSM-FAI v1.3.0** | Fiduciary AI interface for acting within QSM contexts |
 
 ---

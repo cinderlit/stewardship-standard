@@ -40,8 +40,7 @@ qsm:CREST a owl:Class ; rdfs:subClassOf qsm:StewardedContext ; rdfs:label "Crest
     rdfs:subClassOf qsm:CHARTER ;
     rdfs:comment "Governance whose authority is DISTRIBUTED across a board/collective/community (HOA, civic org). The distributed-authority variant of CHARTER. Distinguished from ESTATE by nature of entity (governance body vs. asset), not scale. Canonical example: WoodcrestWA. Authority: distributed_board_or_collective." .
 qsm:ESTATE a owl:Class ; rdfs:subClassOf qsm:StewardedContext ; rdfs:label "Estate" ;
-    rdfs:subClassOf qsm:HEARTH ;
-    rdfs:comment "Property/asset stewardship, single-property through portfolio scale. Held by identified steward(s). Does not contain other contexts. Canonical example: 14143. Authority: owner_or_co_owners." .
+    rdfs:comment "Property/asset stewardship, single-property through portfolio scale. Held by identified steward(s). Does not contain other contexts. A sibling of HEARTH, with two optional links, neither of them nesting: stewardedBy (who is accountable for the property: SELF, HEARTH or CHARTER) and homeOf (the HEARTH that lives there, at most one at a time). Canonical example: 14143. Authority: owner_or_co_owners." .
 qsm:QSM_META a owl:Class ; rdfs:subClassOf qsm:Context ; rdfs:label "QSM-Meta" ;
     rdfs:comment "Singleton, non-steward-owned governance context representing the standard/ontology domain itself. Excluded from the 5-type stewarded count. Authority: none_singleton." .
 

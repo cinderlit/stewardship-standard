@@ -30,7 +30,7 @@ For normative requirements, see the relevant spec document cited in each entry.
 
 **CREST** — a governance context with authority distributed across a board/collective/community; the distributed-authority variant of CHARTER (e.g. an HOA). (QSM)
 
-**ESTATE** — stewardship of a property or physical asset kept up over time, from one house to a portfolio, held by identified stewards, containing no other contexts. Extends a HEARTH when it is the home lived in, and stands alone otherwise. A business that owns property is a CHARTER; the property is the ESTATE. (QSM)
+**ESTATE** — stewardship of a property or physical asset kept up over time, from one house to a portfolio, held by identified stewards, containing no other contexts. HEARTH and ESTATE are sibling context types. It carries two optional links, neither of which is nesting: `stewardedBy`, who is accountable for the property (a SELF, HEARTH, or CHARTER), and `homeOf`, the HEARTH that lives there (at most one at a time). A business that owns property is a CHARTER; the property is the ESTATE. (QSM)
 
 **HEARTH** — a lived-in household: one or more stewards sharing household systems and operations. (QSM)
 
