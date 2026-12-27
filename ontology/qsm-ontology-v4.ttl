@@ -734,7 +734,7 @@ qsm:mc_HEARTH_home_identity_environment_management a owl:NamedIndividual, qsm:Ma
     rdfs:label "Home Identity & Environment Management" ;
     qsm:stewardshipContext qsm:HEARTH ;
     qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Does the environment actively support its intended use and way of living, aesthetically and sensorially?" ;
+    qsm:governingQuestion "Does the place support how it is meant to be lived in, aesthetically and sensorially?" ;
     qsm:occupantThreshold "Home aesthetic intentional; spaces designed for function and beauty; sensory preferences known; environment actively curated" ;
     qsm:maintainerThreshold "Finishes and exterior grounds kept up; lighting and thermal setpoints managed" ;
     qsm:competenceThreshold "Occupant: Home aesthetic intentional; spaces designed for function and beauty; sensory preferences known; environment actively curated; Maintainer: Finishes and exterior grounds kept up; lighting and thermal setpoints managed" .
@@ -742,7 +742,7 @@ qsm:mc_ESTATE_home_identity_environment_management a owl:NamedIndividual, qsm:Ma
     rdfs:label "Home Identity & Environment Management" ;
     qsm:stewardshipContext qsm:ESTATE ;
     qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Does the environment actively support its intended use and way of living, aesthetically and sensorially?" ;
+    qsm:governingQuestion "Does the place support how it is meant to be lived in, aesthetically and sensorially?" ;
     qsm:maintainerThreshold "Finishes and exterior grounds kept up; lighting and thermal setpoints managed" ;
     qsm:competenceThreshold "Maintainer: Finishes and exterior grounds kept up; lighting and thermal setpoints managed" .
 qsm:mcsa_home_identity_environment_management_finishes_paint_flooring_fixtures a owl:NamedIndividual, qsm:SubArea ;
@@ -810,15 +810,15 @@ qsm:mc_HEARTH_community_social_management a owl:NamedIndividual, qsm:ManagementC
     qsm:governedByLayer qsm:L5 ;
     qsm:governingQuestion "Is the home connected to and comfortable within its surrounding community?" ;
     qsm:occupantThreshold "Neighbor relationships active; social obligations managed; hospitality practiced; community involvement present" ;
-    qsm:maintainerThreshold "Owner community obligations met" ;
-    qsm:competenceThreshold "Occupant: Neighbor relationships active; social obligations managed; hospitality practiced; community involvement present; Maintainer: Owner community obligations met" .
+    qsm:maintainerThreshold "HOA or association dues and rules met; shared boundaries and neighbour agreements kept up." ;
+    qsm:competenceThreshold "Occupant: Neighbor relationships active; social obligations managed; hospitality practiced; community involvement present; Maintainer: HOA or association dues and rules met; shared boundaries and neighbour agreements kept up." .
 qsm:mc_ESTATE_community_social_management a owl:NamedIndividual, qsm:ManagementCategory ;
     rdfs:label "Community & Social Management" ;
     qsm:stewardshipContext qsm:ESTATE ;
     qsm:governedByLayer qsm:L5 ;
     qsm:governingQuestion "Is the home connected to and comfortable within its surrounding community?" ;
-    qsm:maintainerThreshold "Owner community obligations met" ;
-    qsm:competenceThreshold "Maintainer: Owner community obligations met" .
+    qsm:maintainerThreshold "HOA or association dues and rules met; shared boundaries and neighbour agreements kept up." ;
+    qsm:competenceThreshold "Maintainer: HOA or association dues and rules met; shared boundaries and neighbour agreements kept up." .
 qsm:mcsa_community_social_management_owner_community_obligations_hoa_dues_duties_set_by_ordinance a owl:NamedIndividual, qsm:SubArea ;
     rdfs:label "Owner community obligations (HOA dues, duties set by ordinance)" ;
     qsm:subAreaOf qsm:mc_HEARTH_community_social_management, qsm:mc_ESTATE_community_social_management ;
@@ -917,7 +917,7 @@ qsm:mc_HEARTH_values_vision_legacy_management a owl:NamedIndividual, qsm:Managem
     rdfs:label "Values, Vision & Legacy Management" ;
     qsm:stewardshipContext qsm:HEARTH ;
     qsm:governedByLayer qsm:L4 ;
-    qsm:governingQuestion "Is the place being built as something meaningful, adapting to reflect the deepest values behind it?" ;
+    qsm:governingQuestion "Is the place becoming something meaningful that reflects the values of the people who steward it?" ;
     qsm:occupantThreshold "Household values documented; home vision articulated; estate planning initiated; legacy managed" ;
     qsm:maintainerThreshold "Property succession planned; home purpose recorded as a building objective" ;
     qsm:competenceThreshold "Occupant: Household values documented; home vision articulated; estate planning initiated; legacy managed; Maintainer: Property succession planned; home purpose recorded as a building objective" .
@@ -925,7 +925,7 @@ qsm:mc_ESTATE_values_vision_legacy_management a owl:NamedIndividual, qsm:Managem
     rdfs:label "Values, Vision & Legacy Management" ;
     qsm:stewardshipContext qsm:ESTATE ;
     qsm:governedByLayer qsm:L4 ;
-    qsm:governingQuestion "Is the place being built as something meaningful, adapting to reflect the deepest values behind it?" ;
+    qsm:governingQuestion "Is the place becoming something meaningful that reflects the values of the people who steward it?" ;
     qsm:maintainerThreshold "Property succession planned; home purpose recorded as a building objective" ;
     qsm:competenceThreshold "Maintainer: Property succession planned; home purpose recorded as a building objective" .
 qsm:mcsa_values_vision_legacy_management_property_succession a owl:NamedIndividual, qsm:SubArea ;

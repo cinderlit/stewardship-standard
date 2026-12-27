@@ -362,8 +362,9 @@ Max-Neef needs and maintainer sub-areas to Building Performance levels. Each sid
 has its own competence threshold. The catalogue itself (categories, each sub-area's side, and the
 thresholds) is published in the QSM ontology's place catalogue (`ontology/qsm-ontology-v4.ttl`).
 
-**Allocation.** Each sub-area is a responsibility with exactly one owner and five duties: **notice**,
-**plan**, **do**, **fund**, and **check**. Each duty is allocated to one or more parties, such as
+**Allocation.** Duties apply to any responsibility; the place catalogue sub-areas are the default set
+of responsibilities, not the only ones. Each responsibility has exactly one owner and five duties:
+**notice**, **plan**, **do**, **fund**, and **check**. Each duty is allocated to one or more parties, such as
 household members, a landlord, a homeowners' association (a CREST), a contractor, or an ESTATE. A side's
 threshold is met when every duty of every sub-area on that side is allocated and fulfilled. Duties are
 an allocation framework over a Responsibility; where a duty is held by a Steward or Delegate, a TSS
@@ -373,6 +374,8 @@ Assignment (TSS §5.12) records it against that Responsibility (TSS-ASN-02). Def
 - On maintainer sub-areas, they default to the maintainer of the Space.
 - A HEARTH that is the occupant of a Space but not its maintainer also holds the notice and check
   duties on maintainer sub-areas by default.
+- Care of a child, pet or adult who needs care always names a person as owner, never only the
+  HEARTH. This overrides the occupant default above.
 
 ---
 

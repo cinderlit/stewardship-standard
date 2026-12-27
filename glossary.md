@@ -19,7 +19,7 @@ noted. In case of conflict, the cited spec governs.
 | **Delegate** | A human or agent acting under authorized scope. | TSS |
 | **Delegation Chain** | The ordered list of stewards/agents who have authorized an agent to act. Must include at least one primary steward. | QSM-FAI |
 | **Dependency** | A relationship in which one entity relies on another. | QSM |
-| **Duties** | The five parts of a responsibility for a place catalogue sub-area: notice, plan, do, fund, check. One owner per responsibility; one or more parties per duty. | QSM |
+| **Duties** | The five parts of any responsibility: notice, plan, do, fund, check. Place catalogue sub-areas are the default set of responsibilities, not the only ones. One owner per responsibility; one or more parties per duty. Care of a child, pet or adult who needs care always names a person as owner. | QSM |
 | **Entity** | Any person, place, system, asset, obligation, or meaningful object in scope. | QSM, TSS |
 | **Entity Set** | The bounded collection of people, places, systems, and relationships within a context. | QSM-FAI |
 | **Escalation Outbox** | A standing, queryable collection of unresolved escalations awaiting steward attention, classified under the Escalation Taxonomy. *Added v1.1.0.* | QSM-FAI |
@@ -60,7 +60,7 @@ noted. In case of conflict, the cited spec governs.
 | **HEARTH** | Home and household stewardship; first hardened context. Default needs framework: Max-Neef, at household scale. | QSM, TSS |
 | **ESTATE** | Stewardship of a property or physical asset kept up over time, from one house to a portfolio. HEARTH and ESTATE are sibling context types. It carries two optional links, neither of which is nesting: `stewardedBy`, who is accountable for the property (a SELF, HEARTH, CHARTER, or CREST), and `maintainerOf`, the Spaces it keeps up; `homeOf` (the HEARTH that lives there) is derived, not stored. Default needs framework: Building Performance, with WELL as an optional overlay. A business that owns property is a CHARTER; the property is the ESTATE. | QSM, TSS |
 | **CHARTER** | Organizational governance or leadership context. | QSM, TSS |
-| **CREST** | Recurring, seasonal, or episodic responsibility context — distinguished from ESTATE by shape (cyclical/dormant-between-cycles), not scale. | QSM, TSS |
+| **CREST** | Governance context whose authority is distributed across a board, collective, or community under its governing documents, with no single tiebreak (for example an HOA board or a civic organization). The distributed-authority variant of CHARTER. Distinguished from ESTATE by the nature of the entity: CREST governs a collective, ESTATE stewards an asset. | QSM, TSS |
 | **QSM_META** | Singleton, non-steward-owned governance context representing the standard/ontology domain itself, not a stewarded entity. Not a valid target for agent action. *Added v1.1.0.* | QSM, TSS, QSM-FAI |
 
 ## Conformance levels
