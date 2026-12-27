@@ -11,7 +11,7 @@
 **Published:** 2026-05-28
 **Amended:** 2026-07-06 (v1.3.0 — see `CHANGELOG.md`)
 **First Hardened Context:** HEARTH (Quantified Home)
-**Dependent Specs:** QSM v1.1.0, TSS v1.2.0, THRIVE v1.1.0, QSM-ARCH v1.2.0
+**Dependent Specs:** QSM v1.2.0, TSS v1.2.0, THRIVE v1.1.0, QSM-ARCH v1.2.0
 
 ---
 
@@ -132,7 +132,7 @@ This specification does NOT govern:
 
 ### 1.3 Relationship to QSM
 
-QSM defines the ontology, needs/values layer, and relationship graph.
+QSM defines the ontology, needs/values domain, and relationship graph.
 QSM-FAI defines how agents read from, act within, and write back to that graph — subject to
 fiduciary constraints.
 
@@ -160,7 +160,7 @@ target for agent action — see PROHIB-06.
 | **Recommendation** | An agent output that proposes but does not execute an action |
 | **Rationale** | A machine-readable justification linking an action to one or more QSM model elements |
 | **TENURE Record** | A timestamped audit log entry attached to an entity or action |
-| **Hardened Context** | A context with a fully populated LOCUS, a validated ATLAS, and at least one TENURE cycle |
+| **Hardened Context** | A context with a fully populated steward profile, a validated ATLAS, and at least one TENURE cycle |
 | **Escalation Outbox** *(added v1.1.0)* | A standing, queryable collection of unresolved escalations awaiting steward attention (see §4.3) |
 | **Track Record** *(added v1.1.0)* | An optional, rolling summary of a delegate's accepted/rejected/superseded outcome history (see §3.3) |
 | **Backup Steward** *(added v1.2.0)* | A human or agent designated to assume bounded operational authority for a steward's scope upon continuity activation (see §3.4) |
@@ -203,7 +203,7 @@ any action. This object is the agent's "license to act."
       }
     }
   ],
-  "entity_set_ref": "string — reference to LOCUS document ID",
+  "entity_set_ref": "string — reference to steward profile ID",
   "atlas_ref": "string — reference to ATLAS document ID",
   "tenure_log_ref": "string — reference to active TENURE log",
   "constraints": {
@@ -782,7 +782,7 @@ Regardless of delegation scope, a QSM-FAI-conformant agent MUST NOT:
 - **PROHIB-05:** Override a steward's explicit rejection of a prior recommendation on the same
   entity without a new rationale citing changed conditions
 - **PROHIB-06 *(added v1.1.0):*** Hold or act under a FiduciaryContext whose `context_type` is
-  `QSM_META` (QSM §6.1). QSM_META represents the governance/ontology layer itself, not a
+  `QSM_META` (QSM §6.1). QSM_META represents the governance/ontology domain itself, not a
   stewarded entity, and per QSM-META-01 MUST NOT be treated as an actionable Entity Set.
 - **PROHIB-07 *(added v1.2.0):*** Declare, authorize, or effect the availability
   transition of a human steward where that transition activates the agent's own
@@ -825,14 +825,14 @@ Regardless of delegation scope, a QSM-FAI-conformant agent MUST NOT:
 
 | Document | Role |
 |----------|------|
-| **QSM v1.1.0** | Core ontology and modeling framework; QSM-FAI is a dependent spec |
+| **QSM v1.2.0** | Core ontology and modeling framework; QSM-FAI is a dependent spec |
 | **TSS v1.2.0** | The Stewardship Standard; normative open standard QSM-FAI implements |
 | **THRIVE v1.1.0** | Human wellness and Self context layer; informs occupant need modeling in HEARTH |
 | **QSM-ARCH v1.2.0** | Layer and engine operating model; steward availability and continuity designation |
-| **QSM-FAI v1.2.0** | This document |
+| **QSM-FAI v1.3.0** | This document |
 
 ---
 
-*QSM-FAI v1.2.0 — Quantified Stewardship Model: Fiduciary AI Interface*
+*QSM-FAI v1.3.0 — Quantified Stewardship Model: Fiduciary AI Interface*
 *© 2026 Caitlin Stokes / Cinderlit — CC BY 4.0*
 *First published: 2026-05-28 · Amended: 2026-07-06*

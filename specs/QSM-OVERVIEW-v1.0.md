@@ -22,9 +22,9 @@ The Quantified Stewardship Model (QSM) provides that structure. It is a domain-a
 
 ## At a glance
 
-![Quantified Stewardship Model — three questions, eight layers, five contexts](assets/qsm-conceptual-overview.png)
+![Quantified Stewardship Model: eight layers grouped by three questions. Purpose: L1 Intent, L2 Governance. Awareness: L3 Intake, L6 Observation, L7 Signal. Action: L4 Memory, L5 Practice, L8 Adaptation.](assets/qsm-conceptual-overview.svg)
 
-*The diagram summarizes the model: three orienting questions, eight implementation layers, five context types (each with its own needs framework), cross-cutting planes, and the specification stack below.*
+*The diagram shows the eight implementation layers grouped by the three orienting questions, with the cross-cutting planes and five context types that apply to them.*
 
 ---
 
@@ -50,7 +50,7 @@ A running stewardship system needs to know its current state. What signals are a
 
 This is the real-time awareness layer. It is not just about problems — it includes positive signals, completed work, and the routine pulse of a healthy system. The goal is legibility: anyone responsible for the context should be able to look and understand what is going on without digging for information.
 
-*This question is answered by:* intake and capture processes, observation and monitoring, and the dashboard and signal layer.
+*This question is answered by:* intake and capture processes, observation and monitoring, and the Signal layer.
 
 ---
 
@@ -58,7 +58,7 @@ This is the real-time awareness layer. It is not just about problems — it incl
 
 Acting on what is known, and learning from the results. This includes the work of stewardship — the tasks, routines, decisions, and interventions that keep things functioning — and the reflection that turns experience into improvement. A system that acts but does not learn will keep repeating the same responses to the same problems. A system that learns but does not act accumulates insight without effect.
 
-*This question is answered by:* the execution layer, the knowledge and memory layer, and the feedback and learning layer.
+*This question is answered by:* the Memory, Practice, and Adaptation layers.
 
 ---
 
@@ -78,7 +78,7 @@ The SELF context treats the person as a stewardship domain. This is not about pr
 
 The SELF context is governed by **THRIVE v1.1.0**, which provides the structures for capacity, load, routines, recovery, and the human dimensions of self-management.
 
-The needs framework for SELF is **Max-Neef's taxonomy of fundamental human needs** — nine simultaneous, non-hierarchical needs (Subsistence, Protection, Affection, Understanding, Participation, Leisure, Creation, Identity, Freedom) that are always present and served by different satisfiers depending on the person and their context.
+The needs framework for SELF is **Max-Neef's taxonomy of fundamental human needs** — nine simultaneous, non-hierarchical needs (Subsistence, Protection, Affection, Understanding, Participation, Idleness (rest, play, leisure), Creation, Identity, Freedom) that are always present and served by different satisfiers depending on the person and their context.
 
 THRIVE v1.1.0 also requires SELF implementations to declare **world domains** — the physical (body, space, health), digital (attention, data, tools, online presence), and metaphysical (meaning, values, inner life) arenas in which a person is actively being stewarded. Developmental context and temporal cycles modify how capacity and satisfiers are interpreted over time; they do not change which fundamental needs are present.
 
@@ -88,19 +88,21 @@ THRIVE v1.1.0 also requires SELF implementations to declare **world domains** �
 
 **What is being stewarded:** A shared living space and the people, systems, and relationships within it.
 
-The HEARTH context covers household coordination — home maintenance, shared finances, caregiving arrangements, domestic routines, and the logistics of shared life. It may be managed by a single person or shared across a partnership. The unit of analysis is the household as a functioning system, not the individuals in it (those are SELF contexts nested within it).
+The HEARTH context covers household coordination — home maintenance, shared finances, caregiving arrangements, domestic routines, and the logistics of shared life. It may be managed by a single person or shared across a partnership. The unit of analysis is the household as a functioning system, not the individuals in it. Each member may have their own SELF context. Contexts never nest: a HEARTH links to its members' SELFs through membership.
 
-The needs framework for HEARTH is the **Building Performance Hierarchy** — a five-level model treating the home as a functional system where physical integrity and safety must be established before comfort and responsiveness can be meaningfully addressed.
+The needs framework for HEARTH is **Max-Neef's taxonomy of fundamental human needs**, applied at household scale. Max-Neef's Human Scale Development was written for groups and communities, so the same nine needs that apply to a person also describe a household.
+
+A HEARTH records the place it lives in as the occupant of a Space (`occupantOf`), and a HEARTH that keeps up its own home is also its maintainer (`maintainerOf`). See QSM v1.2.0 §6.3.
 
 ---
 
 ### ESTATE — Property stewardship
 
-**What is being stewarded:** A property or portfolio of properties, with their physical systems, occupants, finances, and obligations.
+**What is being stewarded:** A property or physical asset kept up over time, from one house to a portfolio, with its physical systems, occupants, finances, and obligations.
 
-The ESTATE context covers property management at a level of complexity beyond a primary household — multiple units, tenants or occupants, vendor relationships, compliance requirements, and investment considerations. The steward is accountable not just for the physical condition of the property but for the health and experience of people who live or work in it.
+The ESTATE context covers the property itself: its units, tenants or occupants, vendor relationships, compliance requirements, and investment considerations. HEARTH and ESTATE are sibling context types. It carries two optional links, neither of which is nesting: it can be stewarded by whoever is accountable for the property (a SELF, HEARTH, CHARTER, or CREST), and it can be the maintainer of one or more Spaces (QSM v1.2.0 §6.3). Whether it is a HEARTH's home is derived from the Space that HEARTH occupies, with one occupying HEARTH per Space at a time. A business that owns property is a CHARTER; the property is the ESTATE. The steward is accountable not just for the physical condition of the property but for the health and experience of people who live or work in it.
 
-The needs framework for ESTATE is the **WELL Building Standard** — ten parallel domains (Air, Water, Nourishment, Light, Movement, Thermal Comfort, Sound, Materials, Mind, Community) that operate simultaneously and treat the built environment as a health-delivery system.
+The needs framework for ESTATE is the **Building Performance Hierarchy**, five levels (physical integrity, safety and reliability, functional integration, comfort and aesthetics, responsiveness and adaptation) where the lower levels are established before the higher ones can be meaningfully addressed. The **WELL Building Standard** is an optional overlay.
 
 ---
 
@@ -127,8 +129,8 @@ The needs framework for CREST is implementation-defined. Communities vary too mu
 | Context | Needs framework | Character |
 |---|---|---|
 | SELF | Max-Neef (9 simultaneous) | Non-hierarchical; needs are universal, satisfiers are personal |
-| HEARTH | Building Performance (5 levels) | Systems-based; sequential hierarchy |
-| ESTATE | WELL Standard (10 domains) | Parallel domains; breadth-based |
+| HEARTH | Max-Neef (9 simultaneous), household scale | Non-hierarchical; the same needs, read for the household as a group |
+| ESTATE | Building Performance (5 levels); WELL optional overlay | Systems-based; sequential hierarchy |
 | CHARTER | ERG (3 levels) | Quasi-hierarchical; simultaneous activation allowed |
 | CREST | Implementation-defined | No universal default |
 
@@ -140,11 +142,11 @@ The stewardship stack is a set of five coordinated specifications. They are not 
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│  TSS v1.1.1 — Stewardship Standard                  │
+│  TSS v1.2.0 — Stewardship Standard                  │
 │  Normative umbrella. Governs all other specs.        │
 │  Defines conformance, audit, and change control.     │
 ├─────────────────────────────────────────────────────┤
-│  QSM v1.0.1 — Core Model                            │
+│  QSM v1.2.0 — Core Model                            │
 │  Ontology and stewardship logic.                     │
 │  Context types, entities, roles, needs, actions.    │
 ├────────────────────┬────────────────────────────────┤
@@ -152,11 +154,11 @@ The stewardship stack is a set of five coordinated specifications. They are not 
 │  SELF context      │   CHARTER, CREST specs)         │
 │  layer spec        │                                 │
 ├────────────────────┴────────────────────────────────┤
-│  QSM-ARCH v1.0 — Operating Model                    │
+│  QSM-ARCH v1.2.0 — Operating Model                  │
 │  Eight layers, engines, cross-cutting planes.        │
 │  How QSM implementations are structured.             │
 ├─────────────────────────────────────────────────────┤
-│  QSM-FAI v1.0.1 — Fiduciary AI Interface            │
+│  QSM-FAI v1.3.0 — Fiduciary AI Interface            │
 │  Rules for AI agents acting within the stack.        │
 │  Protects context, capacity, and human authority.    │
 └─────────────────────────────────────────────────────┘
@@ -167,12 +169,12 @@ The stewardship stack is a set of five coordinated specifications. They are not 
 | If you want to… | Read… |
 |---|---|
 | Orient to the full model (start here) | QSM-OVERVIEW v1.0 (this document) |
-| Understand the overall stewardship model | QSM v1.0.1 |
+| Understand the overall stewardship model | QSM v1.2.0 |
 | Implement personal stewardship (SELF context) | THRIVE v1.1.0 |
-| Understand the full operating architecture | QSM-ARCH v1.0 |
-| Build a conformant AI agent for this system | QSM-FAI v1.0.1 |
-| Understand audit, governance, and change control | TSS v1.1.1 |
-| Implement a different context type | QSM v1.0.1 + this overview |
+| Understand the full operating architecture | QSM-ARCH v1.2.0 |
+| Build a conformant AI agent for this system | QSM-FAI v1.3.0 |
+| Understand audit, governance, and change control | TSS v1.2.0 |
+| Implement a different context type | QSM v1.2.0 + this overview |
 
 TSS is the normative authority — when specifications conflict, TSS governs. QSM is the conceptual foundation everything else builds on. Context-specific specs (THRIVE and future equivalents) depend on both.
 
@@ -200,7 +202,7 @@ The three orienting questions map onto the layers as follows:
 
 Five cross-cutting planes apply across all layers regardless of context: **Lifecycle State**, **Ownership**, **Versioning and Provenance**, **Metrics and Thresholds**, and **Security and Privacy**. Every object in a conformant implementation carries these properties.
 
-For the full layer and engine specification, see QSM-ARCH v1.0.
+For the full layer and engine specification, see QSM-ARCH v1.2.0.
 
 ---
 
@@ -220,7 +222,7 @@ Nadia declares her SelfContext and an **IdentityIntentProfile**: health as a pre
 
 **What is happening, and what needs attention?**
 
-Her **WorldDomainScope** this week shows strain across domains: **physical** — routine collapsed during a crunch period at work and has not recovered; **digital** — attention fragmented by notifications, no information-diet reset in two months; **metaphysical** — creative work suspended for three weeks (Creation and Leisure needs underserved). Caregiving load increased after her parent had a fall (**Protection** under pressure). Her financial accounts are current.
+Her **WorldDomainScope** this week shows strain across domains: **physical** — routine collapsed during a crunch period at work and has not recovered; **digital** — attention fragmented by notifications, no information-diet reset in two months; **metaphysical** — creative work suspended for three weeks (Creation and Idleness needs underserved). Caregiving load increased after her parent had a fall (**Protection** under pressure). Her financial accounts are current.
 
 Her dashboard shows: capacity at 55% (below her sustainable threshold of 70%), two overdue routines (morning and exercise), one active overload condition (caregiving surge), one suspended management area (creative work).
 
@@ -333,19 +335,19 @@ These terms are used consistently across all specifications. When a specificatio
 **Recommended reading order:**
 
 1. **QSM-OVERVIEW v1.0** (this document) — conceptual orientation
-2. **QSM v1.0.1** — core ontology and stewardship logic
-3. **THRIVE v1.1.0** (if SELF context) and/or **QSM-ARCH v1.0** — context layer and operating model
-4. **QSM-FAI v1.0.1** (if building or governing AI agents)
-5. **TSS v1.1.1** — normative umbrella, conformance, and audit
+2. **QSM v1.2.0** — core ontology and stewardship logic
+3. **THRIVE v1.1.0** (if SELF context) and/or **QSM-ARCH v1.2.0** — context layer and operating model
+4. **QSM-FAI v1.3.0** (if building or governing AI agents)
+5. **TSS v1.2.0** — normative umbrella, conformance, and audit
 
 **If you are implementing QSM for the first time:**
-Follow the reading order above. Start here, then QSM v1.0.1. If your context is SELF, read THRIVE v1.1.0 next. If you are building an agentic system, read QSM-FAI v1.0.1. When you are ready to structure your implementation, read QSM-ARCH v1.0.
+Follow the reading order above. Start here, then QSM v1.2.0. If your context is SELF, read THRIVE v1.1.0 next. If you are building an agentic system, read QSM-FAI v1.3.0. When you are ready to structure your implementation, read QSM-ARCH v1.2.0.
 
 **If you are writing a tool or system that implements QSM:**
-Read this document for conceptual orientation, then QSM-ARCH v1.0 for the operating model, then the machine-readable schemas in the `schemas/` directory. The OWL ontology (`Ontology/qsm-ontology-v3.ttl`) is the authoritative vocabulary.
+Read this document for conceptual orientation, then QSM-ARCH v1.2.0 for the operating model, then the machine-readable schemas in the `schemas/` directory. The OWL ontology (`ontology/qsm-ontology-v4.ttl`) is the authoritative vocabulary.
 
 **If you are an AI agent operating within a QSM context:**
-Read QSM-FAI v1.0.1 for your governing rules. Treat the SelfContext or equivalent context declaration as your primary input. Do not act outside declared scope. Escalate to the steward when you reach the boundary of your authority. The core vocabulary in this document defines every term you will encounter.
+Read QSM-FAI v1.3.0 for your governing rules. Treat the SelfContext or equivalent context declaration as your primary input. Do not act outside declared scope. Escalate to the steward when you reach the boundary of your authority. The core vocabulary in this document defines every term you will encounter.
 
 **If you are reviewing the specifications for feedback:**
 Read this document and the spec you are reviewing. Evaluate: Does the spec answer the three questions clearly for its context type? Are the conformance rules testable? Is the vocabulary consistent with the core terms above? Where is the spec ambiguous or where does it assume knowledge the reader may not have?

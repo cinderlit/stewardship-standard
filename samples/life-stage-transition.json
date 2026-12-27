@@ -7,7 +7,7 @@
     "stewards": ["person-001"],
     "effective_date": "2026-06-01T00:00:00Z",
     "scope": "Personal wellbeing, executive function, and caregiving coordination while operating a small business",
-    "needs_framework": "max-neef",
+    "needs_framework": "max_neef",
     "learning_framework": "kolb",
     "version": "1.0"
   },
@@ -68,15 +68,15 @@
       "_note": "The need for affection is unchanged. Satisfiers have shifted toward caregiving relationships and shorter, more frequent connection points."
     },
     {
-      "id": "need-leisure-001",
-      "label": "Leisure (Max-Neef)",
+      "id": "need-idleness-001",
+      "label": "Idleness (Max-Neef)",
       "priority": "medium",
-      "framework_need": "leisure",
+      "framework_need": "idleness",
       "satisfiers": {
         "prior_to_transition": "Evening reading; weekend hikes; monthly live music events",
         "current": "15-minute audiobook during parent's nap; one short neighborhood walk when backup is available; no live events until care schedule stabilizes"
       },
-      "_note": "Leisure need persists at the same priority. Scope of satisfiers has narrowed temporarily — this is a capacity adaptation, not a deprioritization of the need."
+      "_note": "Idleness (rest, play, leisure) need persists at the same priority. Scope of satisfiers has narrowed temporarily — this is a capacity adaptation, not a deprioritization of the need."
     },
     {
       "id": "need-protection-001",
@@ -120,5 +120,5 @@
       "fallback_options": ["Water only — reset rest of routine when a gap appears", "Essential task can be as small as 'reply to one client email'"]
     }
   ],
-  "transition_notes": "Declared 2026-06-01 when parent moved in following a fall. What changed: satisfiers for Affection and Leisure were reassigned to fit available time and energy; CapacityProfile baselines were reduced to match current load; two low-capacity routine overrides were activated. What did not change: the underlying Max-Neef needs, their relative priorities, or the steward's dignity. This transition is treated as a temporary capacity phase, not a permanent downgrade of wellbeing requirements."
+  "transition_notes": "Declared 2026-06-01 when parent moved in following a fall. What changed: satisfiers for Affection and Idleness were reassigned to fit available time and energy; CapacityProfile baselines were reduced to match current load; two low-capacity routine overrides were activated. What did not change: the underlying Max-Neef needs, their relative priorities, or the steward's dignity. This transition is treated as a temporary capacity phase, not a permanent downgrade of wellbeing requirements."
 }

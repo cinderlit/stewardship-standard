@@ -7,6 +7,84 @@ bundle.
 
 ## [Unreleased]
 
+### Errata
+
+Vocabulary and pointer corrections, applied to the spec files current at the time. These errata rename
+or version-bump no spec file, no schema structure or validation changes, no normative requirement is added, removed, or tightened, and
+existing conformance claims remain valid. Files under earlier version numbers are left as published.
+
+- **"Layer" now refers only to the eight operating layers (L1 to L8).** The three structural
+  groupings in QSM §4 (ontology, needs and values, relationship and action) are now called
+  **domains**, and §4 says that domains are not layers. The matching wording in QSM §6.1 (QSM_META),
+  QSM-FAI §1.3 and the QSM_META note, and `glossary.md` follows. Section numbers are unchanged;
+  heading anchors in QSM §4 change.
+- **CHARTER authority wording** (QSM §6.1 example list, `specs/QSM-GLOSSARY.md`): "a defined steward
+  or leadership" now reads "a defined steward or named co-stewards with a stated tiebreak".
+- **`specs/QSM-OVERVIEW-v1.0.md` version pointers** now name the current files: TSS v1.2.0, QSM
+  v1.1.0, QSM-ARCH v1.2.0, QSM-FAI v1.3.0, and `ontology/qsm-ontology-v4.ttl`.
+
+- **Contexts never nest** (QSM §6.1; `specs/QSM-OVERVIEW-v1.0.md`, HEARTH): QSM §6.1 now says so
+  directly (a HEARTH can hold several SELFs as members, and an ESTATE can be linked to the HEARTH
+  that lives in it, but no context sits inside another). In QSM-OVERVIEW, the text that put SELF
+  contexts inside a HEARTH now says a HEARTH links to its members' SELFs through membership.
+- **ESTATE wording** (QSM §6.1, `specs/QSM-GLOSSARY.md`, QSM-OVERVIEW, `glossary.md`): a property
+  or physical asset kept up over time, from one house to a portfolio. A business that owns property
+  is a CHARTER; the property is the ESTATE.
+- **ESTATE and HEARTH are sibling context types** (same files, and the ontology). Earlier text and
+  the ontology made ESTATE extend HEARTH; that is withdrawn, because a HEARTH can exist with no
+  ESTATE (a household in a rented home) and an ESTATE with no HEARTH (a property that is rented out).
+  How the two relate through a shared place is new content, in QSM v1.2.0 (below).
+- **"Subcontext" removed** (QSM v1.1.0 §6 and §11): the context declaration item now reads "Any
+  linked contexts or exclusions", and THRIVE is described as "the SELF wellness framework".
+- **CHARTER and CREST** (QSM §6.1): one explanatory sentence on how their tiebreak authority differs.
+- **LOCUS names the phase only.** "LOCUS document ID" and "fully populated LOCUS" in QSM-FAI and
+  `glossary.md` now say steward profile, as does the `entity_set_ref` description in both
+  FiduciaryContext schemas (description text only; no property, type or validation change).
+- **"The three QSM domains"** is named in QSM §4, to keep them distinct from THRIVE's world domains.
+- **Stale cross-spec version pointers** corrected in QSM, TSS, THRIVE, QSM-ARCH, QSM-FAI,
+  QSM-LAYER-MATRIX and QSM-GLOSSARY.
+- **Overview diagram** redrawn as `specs/assets/qsm-conceptual-overview.svg` with the QSM-ARCH v1.2.0
+  layer names; QSM-OVERVIEW points to it, and its remaining old layer names are corrected. The PNG is
+  left in place for outside references and is out of date.
+- **Ontology** `ontology/qsm-ontology-v4.ttl` regenerated: the QSM_META definition says "domain", and
+  `qsm:ESTATE` is no longer a subclass of `qsm:HEARTH`.
+
+Specs with text changes: QSM (v1.1.0), QSM-FAI (v1.3.0), TSS (v1.2.0), THRIVE (v1.1.0), QSM-ARCH
+(v1.2.0), QSM-GLOSSARY, QSM-OVERVIEW, QSM-LAYER-MATRIX. TSS, THRIVE, QSM-ARCH and QSM-LAYER-MATRIX
+change version pointers only.
+
+### QSM v1.2.0
+
+Unlike the errata above, this changes content, so it ships as a new file, `specs/QSM-v1.2.0.md`.
+`specs/QSM-v1.1.0.md` carries only the errata. Existing v1.1.0 conformance claims remain valid. An
+implementation claiming v1.2.0 also follows QSM-SPC-02 (one that does not model places simply does
+not record `homeOf`), and QSM-SPC-01 if it models places. Framework defaults remain recommendations.
+
+- **Places are Spaces** (new QSM §6.3, both glossaries, `specs/QSM-OVERVIEW-v1.0.md`): a HEARTH is
+  `occupantOf` a Space, a HEARTH or ESTATE is `maintainerOf` one, HEARTH and ESTATE share a place
+  catalogue, and each sub-area has one owner and five duties (notice, plan, do, fund, check). Two new
+  rules: QSM-SPC-01 (at most one occupying HEARTH per Space at a time) and QSM-SPC-02 (`homeOf` is
+  not stored).
+- **ESTATE links** (QSM §6.1 rewritten; both glossaries; QSM-OVERVIEW): `maintainerOf` is added,
+  `homeOf` is now derived from `occupantOf` and `maintainerOf`, and `stewardedBy` may name a SELF,
+  HEARTH, CHARTER, or CREST. The "contexts never nest" sentence is reworded to match.
+- **Needs frameworks reconciled** (QSM §4.2.1 and Appendix G, which disagreed; QSM-OVERVIEW; both
+  glossaries; the list in THRIVE §7.1.1): SELF Max-Neef, HEARTH Max-Neef at household scale, ESTATE
+  Building Performance with WELL as an optional overlay.
+- **The ninth Max-Neef need is called Idleness** (rest, play, leisure), matching the ontology
+  (QSM-GLOSSARY, QSM-OVERVIEW, `QSM-TESTER-UPDATE.md`, `samples/life-stage-transition.json`).
+- The `needs_framework` examples (TSS, `context.schema.json`) include the new defaults, and
+  `samples/life-stage-transition.json` spells the value `max_neef`.
+- **Ontology** `ontology/qsm-ontology-v4.ttl` regenerated with the Space classes, the duties, the
+  place catalogue and the framework bindings. The context links `occupantOf`, `maintainerOf` and
+  `stewardedBy` are declared as OWL object properties; `homeOf` is derived and is not declared.
+- **Current-version pointers** (README, QSM-OVERVIEW, and the dependent-spec lines and reference
+  tables in TSS, THRIVE, QSM-ARCH, QSM-FAI and QSM-GLOSSARY) name QSM v1.2.0.
+
+Specs that moved: QSM (new file, v1.2.0). Text changed without a version change: TSS (v1.2.0),
+THRIVE (v1.1.0), QSM-ARCH (v1.2.0), QSM-FAI (v1.3.0), QSM-GLOSSARY and QSM-OVERVIEW; in QSM-ARCH and
+QSM-FAI only version pointers. QSM-LAYER-MATRIX and QSM-LAYER-MATURITY did not move for this change.
+
 ### To do before the next release
 
 - Sharpen the "first open standard" claim in README line 3 per `work-system/handoffs/cursor-prompt-sharpen-fai-claim-2026-07-07.md` (the proposed wording is in that prompt; the v1.2.1 release it was written for can no longer be cut).

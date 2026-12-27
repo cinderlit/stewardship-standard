@@ -1,5 +1,5 @@
 # QSM — Layer Matrix
-**Part of:** QSM-ARCH v1.0  
+**Part of:** QSM-ARCH v1.2.0  
 **Updated:** 2026-06-25
 
 Layer names: Intent · Governance · Intake · Memory · Practice · Observation · Signal · Adaptation  

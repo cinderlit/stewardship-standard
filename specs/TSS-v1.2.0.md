@@ -10,7 +10,7 @@
 **DOI:** [10.5281/zenodo.20436569](https://doi.org/10.5281/zenodo.20436569)
 **Published:** 2026-05-28
 **Amended:** 2026-06-22 (v1.2.0 — see `CHANGELOG.md`)
-**Dependent Specs:** QSM v1.1.0, THRIVE v1.1.0, QSM-FAI v1.1.0
+**Dependent Specs:** QSM v1.2.0, THRIVE v1.1.0, QSM-FAI v1.3.0
 
 ---
 
@@ -512,7 +512,7 @@ The following schemas are normative reference schemata for TSS v1.2.0.
     "version": { "type": "string" },
     "is_template": { "type": "boolean", "default": false, "description": "Added v1.2.0. See QSM §6.2." },
     "template_id": { "type": ["string", "null"], "description": "Added v1.2.0. References the template Context this instance was duplicated from, if any. See QSM §6.2." },
-    "needs_framework": { "type": ["string", "null"], "description": "Added v1.2.0. e.g. 'maslow', 'well', 'erg', 'pink'. See QSM §4.2.1." },
+    "needs_framework": { "type": ["string", "null"], "description": "Added v1.2.0. e.g. 'max_neef', 'building_performance', 'well', 'maslow', 'erg', 'pink'. See QSM §4.2.1." },
     "stewardship_phase": { "type": "string", "enum": ["locus", "atlas", "tenure"], "description": "Added v1.2.0. See §6.2." }
   }
 }
@@ -669,10 +669,10 @@ A conformance claim MUST specify:
 
 | Document | Role |
 |---|---|
-| **QSM v1.1.0** | Ontology and modeling foundation |
+| **QSM v1.2.0** | Ontology and modeling foundation |
 | **TSS v1.2.0** | Normative umbrella standard |
 | **THRIVE v1.1.0** | Self and wellness context layer |
-| **QSM-FAI v1.1.0** | Fiduciary AI interface for context-bound action |
+| **QSM-FAI v1.3.0** | Fiduciary AI interface for context-bound action |
 
 ---
 
@@ -756,9 +756,9 @@ QSM-ARCH conformance levels (A0–A3) measure **architectural completeness** —
 A submission-ready TSS package SHOULD include:
 
 - TSS v1.2.0 specification (this document).
-- QSM v1.1.0 specification.
+- QSM v1.2.0 specification.
 - THRIVE v1.1.0 specification.
-- QSM-FAI v1.1.0 specification.
+- QSM-FAI v1.3.0 specification.
 - A schemas/ directory with the reference JSON schemas (six core TSS schemas as of v1.2.0).
 - One sample context bundle (e.g., HEARTH or SELF) in JSON.
 - One sample conformance claim in JSON.
@@ -770,9 +770,9 @@ A submission-ready TSS package SHOULD include:
 stewardship-stack/
 ├── README.md
 ├── specs/
-│   ├── QSM-v1.1.0.md
+│   ├── QSM-v1.2.0.md
 │   ├── THRIVE-v1.1.0.md
-│   ├── QSM-FAI-v1.1.0.md
+│   ├── QSM-FAI-v1.3.0.md
 │   └── TSS-v1.2.0.md
 ├── schemas/
 │   ├── context.schema.json

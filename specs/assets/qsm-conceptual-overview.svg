@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 940" width="960" height="940" role="img" aria-labelledby="title desc" font-family="Helvetica, Arial, sans-serif">
+  <title id="title">Quantified Stewardship Model: three questions, eight layers</title>
+  <desc id="desc">Purpose: L1 Intent, L2 Governance. Awareness: L3 Intake, L6 Observation, L7 Signal. Action: L4 Memory, L5 Practice, L8 Adaptation.</desc>
+  <rect width="960" height="940" fill="#ffffff"/>
+  <text x="480" y="40" font-size="24" fill="#111" font-weight="700" text-anchor="middle">Quantified Stewardship Model</text>
+  <text x="480" y="68" font-size="15" fill="#555" font-weight="400" text-anchor="middle">Three questions, eight layers (QSM-ARCH v1.2.0)</text>
+  <rect x="24" y="92" width="912" height="184" rx="10" fill="#e8ecf6"/>
+  <text x="44" y="121" font-size="18" fill="#2f4a80" font-weight="700" text-anchor="start">Purpose</text>
+  <text x="160" y="121" font-size="14" fill="#333" font-weight="400" text-anchor="start">What is this for, and what does it care about?</text>
+  <rect x="44" y="136" width="872" height="54" rx="8" fill="#2f4a80"/>
+  <text x="64" y="169" font-size="17" fill="#fff" font-weight="700" text-anchor="start">L1  Intent</text>
+  <text x="300" y="169" font-size="14" fill="#fff" font-weight="400" text-anchor="start">Purpose, values, orientation, horizon</text>
+  <rect x="44" y="200" width="872" height="54" rx="8" fill="#2f4a80"/>
+  <text x="64" y="233" font-size="17" fill="#fff" font-weight="700" text-anchor="start">L2  Governance</text>
+  <text x="300" y="233" font-size="14" fill="#fff" font-weight="400" text-anchor="start">Authority, policy, constraints, review cadence</text>
+  <rect x="24" y="292" width="912" height="248" rx="10" fill="#e9f1e9"/>
+  <text x="44" y="321" font-size="18" fill="#2f6b33" font-weight="700" text-anchor="start">Awareness</text>
+  <text x="160" y="321" font-size="14" fill="#333" font-weight="400" text-anchor="start">What is happening, and what needs attention?</text>
+  <rect x="44" y="336" width="872" height="54" rx="8" fill="#2f6b33"/>
+  <text x="64" y="369" font-size="17" fill="#fff" font-weight="700" text-anchor="start">L3  Intake</text>
+  <text x="300" y="369" font-size="14" fill="#fff" font-weight="400" text-anchor="start">Capture, triage, classification, routing</text>
+  <rect x="44" y="400" width="872" height="54" rx="8" fill="#2f6b33"/>
+  <text x="64" y="433" font-size="17" fill="#fff" font-weight="700" text-anchor="start">L6  Observation</text>
+  <text x="300" y="433" font-size="14" fill="#fff" font-weight="400" text-anchor="start">Monitoring, sensing, verification of state</text>
+  <rect x="44" y="464" width="872" height="54" rx="8" fill="#2f6b33"/>
+  <text x="64" y="497" font-size="17" fill="#fff" font-weight="700" text-anchor="start">L7  Signal</text>
+  <text x="300" y="497" font-size="14" fill="#fff" font-weight="400" text-anchor="start">Status surfaces, alerts, attention routing</text>
+  <rect x="24" y="556" width="912" height="248" rx="10" fill="#f3ede2"/>
+  <text x="44" y="585" font-size="18" fill="#7d5214" font-weight="700" text-anchor="start">Action</text>
+  <text x="160" y="585" font-size="14" fill="#333" font-weight="400" text-anchor="start">What are we doing about it, and are we getting better?</text>
+  <rect x="44" y="600" width="872" height="54" rx="8" fill="#7d5214"/>
+  <text x="64" y="633" font-size="17" fill="#fff" font-weight="700" text-anchor="start">L4  Memory</text>
+  <text x="300" y="633" font-size="14" fill="#fff" font-weight="400" text-anchor="start">Meaning, models, documented decisions</text>
+  <rect x="44" y="664" width="872" height="54" rx="8" fill="#7d5214"/>
+  <text x="64" y="697" font-size="17" fill="#fff" font-weight="700" text-anchor="start">L5  Practice</text>
+  <text x="300" y="697" font-size="14" fill="#fff" font-weight="400" text-anchor="start">Planning, workflow, task completion</text>
+  <rect x="44" y="728" width="872" height="54" rx="8" fill="#7d5214"/>
+  <text x="64" y="761" font-size="17" fill="#fff" font-weight="700" text-anchor="start">L8  Adaptation</text>
+  <text x="300" y="761" font-size="14" fill="#fff" font-weight="400" text-anchor="start">Review, calibration, improvement</text>
+  <rect x="24" y="820" width="912" height="72" rx="10" fill="#ececec"/>
+  <text x="480" y="849" font-size="13" fill="#222" font-weight="600" text-anchor="middle">Cross-cutting planes: Lifecycle State, Ownership, Versioning and Provenance, Metrics and Thresholds, Security and Privacy</text>
+  <text x="480" y="874" font-size="13" fill="#444" font-weight="400" text-anchor="middle">Applies to five context types: SELF, HEARTH, ESTATE, CHARTER, CREST</text>
+  <text x="480" y="920" font-size="12" fill="#666" font-weight="400" text-anchor="middle">© 2026 Excentropy, CC BY 4.0</text>
+</svg>
