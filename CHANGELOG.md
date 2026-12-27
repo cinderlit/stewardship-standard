@@ -9,8 +9,8 @@ bundle.
 
 ### Errata
 
-Vocabulary and pointer corrections, applied to the current spec files only. No spec file is renamed
-or version-bumped, no schema structure or validation changes, no normative requirement is added, removed, or tightened, and
+Vocabulary and pointer corrections, applied to the spec files current at the time. These errata rename
+or version-bump no spec file, no schema structure or validation changes, no normative requirement is added, removed, or tightened, and
 existing conformance claims remain valid. Files under earlier version numbers are left as published.
 
 - **"Layer" now refers only to the eight operating layers (L1 to L8).** The three structural
@@ -33,8 +33,7 @@ existing conformance claims remain valid. Files under earlier version numbers ar
 - **ESTATE and HEARTH are sibling context types** (same files, and the ontology). Earlier text and
   the ontology made ESTATE extend HEARTH; that is withdrawn, because a HEARTH can exist with no
   ESTATE (a household in a rented home) and an ESTATE with no HEARTH (a property that is rented out).
-  An ESTATE has two optional links, neither of them nesting: `stewardedBy` (who is accountable: SELF,
-  HEARTH, or CHARTER) and `homeOf` (the HEARTH that lives there, at most one at a time).
+  How the two relate through a shared place is new content, in QSM v1.2.0 (below).
 - **"Subcontext" removed** (QSM v1.1.0 §6 and §11): the context declaration item now reads "Any
   linked contexts or exclusions", and THRIVE is described as "the SELF wellness framework".
 - **CHARTER and CREST** (QSM §6.1): one explanatory sentence on how their tiebreak authority differs.
@@ -48,12 +47,43 @@ existing conformance claims remain valid. Files under earlier version numbers ar
   layer names; QSM-OVERVIEW points to it, and its remaining old layer names are corrected. The PNG is
   left in place for outside references and is out of date.
 - **Ontology** `ontology/qsm-ontology-v4.ttl` regenerated: the QSM_META definition says "domain", and
-  `qsm:ESTATE` is no longer a subclass of `qsm:HEARTH`. The two links are stated in the ESTATE class
-  comment; they are not declared as OWL object properties.
+  `qsm:ESTATE` is no longer a subclass of `qsm:HEARTH`.
 
 Specs with text changes: QSM (v1.1.0), QSM-FAI (v1.3.0), TSS (v1.2.0), THRIVE (v1.1.0), QSM-ARCH
 (v1.2.0), QSM-GLOSSARY, QSM-OVERVIEW, QSM-LAYER-MATRIX. TSS, THRIVE, QSM-ARCH and QSM-LAYER-MATRIX
 change version pointers only.
+
+### QSM v1.2.0
+
+Unlike the errata above, this changes content, so it ships as a new file, `specs/QSM-v1.2.0.md`.
+`specs/QSM-v1.1.0.md` carries only the errata. Existing v1.1.0 conformance claims remain valid. An
+implementation claiming v1.2.0 also follows QSM-SPC-02 (one that does not model places simply does
+not record `homeOf`), and QSM-SPC-01 if it models places. Framework defaults remain recommendations.
+
+- **Places are Spaces** (new QSM §6.3, both glossaries, `specs/QSM-OVERVIEW-v1.0.md`): a HEARTH is
+  `occupantOf` a Space, a HEARTH or ESTATE is `maintainerOf` one, HEARTH and ESTATE share a place
+  catalogue, and each sub-area has one owner and five duties (notice, plan, do, fund, check). Two new
+  rules: QSM-SPC-01 (at most one occupying HEARTH per Space at a time) and QSM-SPC-02 (`homeOf` is
+  not stored).
+- **ESTATE links** (QSM §6.1 rewritten; both glossaries; QSM-OVERVIEW): `maintainerOf` is added,
+  `homeOf` is now derived from `occupantOf` and `maintainerOf`, and `stewardedBy` may name a SELF,
+  HEARTH, CHARTER, or CREST. The "contexts never nest" sentence is reworded to match.
+- **Needs frameworks reconciled** (QSM §4.2.1 and Appendix G, which disagreed; QSM-OVERVIEW; both
+  glossaries; the list in THRIVE §7.1.1): SELF Max-Neef, HEARTH Max-Neef at household scale, ESTATE
+  Building Performance with WELL as an optional overlay.
+- **The ninth Max-Neef need is called Idleness** (rest, play, leisure), matching the ontology
+  (QSM-GLOSSARY, QSM-OVERVIEW, `QSM-TESTER-UPDATE.md`, `samples/life-stage-transition.json`).
+- The `needs_framework` examples (TSS, `context.schema.json`) include the new defaults, and
+  `samples/life-stage-transition.json` spells the value `max_neef`.
+- **Ontology** `ontology/qsm-ontology-v4.ttl` regenerated with the Space classes, the duties, the
+  place catalogue and the framework bindings. The context links `occupantOf`, `maintainerOf` and
+  `stewardedBy` are declared as OWL object properties; `homeOf` is derived and is not declared.
+- **Current-version pointers** (README, QSM-OVERVIEW, and the dependent-spec lines and reference
+  tables in TSS, THRIVE, QSM-ARCH, QSM-FAI and QSM-GLOSSARY) name QSM v1.2.0.
+
+Specs that moved: QSM (new file, v1.2.0). Text changed without a version change: TSS (v1.2.0),
+THRIVE (v1.1.0), QSM-ARCH (v1.2.0), QSM-FAI (v1.3.0), QSM-GLOSSARY and QSM-OVERVIEW; in QSM-ARCH and
+QSM-FAI only version pointers. QSM-LAYER-MATRIX and QSM-LAYER-MATURITY did not move for this change.
 
 ### To do before the next release
 

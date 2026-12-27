@@ -10,7 +10,7 @@
 **Published:** 2026-06-25  
 **Changelog (1.1.0):** Added context lifecycle (§6.6) and conformance-scale reconciliation with QSM/TSS (§8.3).  
 **Changelog (1.2.0):** Extended the Ownership plane with steward availability and continuity designation (§6.2.1–6.2.2), added availability/lifecycle orthogonality note (§6.6), added rules ARCH-09 and ARCH-10.  
-**Dependent Specs:** QSM v1.1.0, TSS v1.2.0, QSM-FAI v1.3.0
+**Dependent Specs:** QSM v1.2.0, TSS v1.2.0, QSM-FAI v1.3.0
 
 ---
 
@@ -479,7 +479,7 @@ For the C/T/H/L alignment ladder, see TSS Appendix Z. A-levels are a separate ar
 
 | Document | Role |
 |---|---|
-| **QSM v1.1.0** | Core ontology and stewardship model |
+| **QSM v1.2.0** | Core ontology and stewardship model |
 | **TSS v1.2.0** | Normative umbrella and audit framework |
 | **THRIVE v1.1.0** | Self and wellness context layer |
 | **QSM-FAI v1.3.0** | Fiduciary AI interface for acting within the stack |

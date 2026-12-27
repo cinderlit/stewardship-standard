@@ -11,7 +11,7 @@
 **Published:** 2026-05-28
 **Amended:** 2026-07-06 (v1.3.0 — see `CHANGELOG.md`)
 **First Hardened Context:** HEARTH (Quantified Home)
-**Dependent Specs:** QSM v1.1.0, TSS v1.2.0, THRIVE v1.1.0, QSM-ARCH v1.2.0
+**Dependent Specs:** QSM v1.2.0, TSS v1.2.0, THRIVE v1.1.0, QSM-ARCH v1.2.0
 
 ---
 
@@ -825,7 +825,7 @@ Regardless of delegation scope, a QSM-FAI-conformant agent MUST NOT:
 
 | Document | Role |
 |----------|------|
-| **QSM v1.1.0** | Core ontology and modeling framework; QSM-FAI is a dependent spec |
+| **QSM v1.2.0** | Core ontology and modeling framework; QSM-FAI is a dependent spec |
 | **TSS v1.2.0** | The Stewardship Standard; normative open standard QSM-FAI implements |
 | **THRIVE v1.1.0** | Human wellness and Self context layer; informs occupant need modeling in HEARTH |
 | **QSM-ARCH v1.2.0** | Layer and engine operating model; steward availability and continuity designation |

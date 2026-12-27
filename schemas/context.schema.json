@@ -35,7 +35,7 @@
     },
     "needs_framework": {
       "type": ["string", "null"],
-      "description": "Added v1.2.0. The default needs framework for entities in this Context, e.g. 'maslow', 'well', 'erg', 'pink'. See QSM §4.2.1. Informative; not required for conformance."
+      "description": "Added v1.2.0. The default needs framework for entities in this Context, e.g. 'max_neef', 'building_performance', 'well', 'maslow', 'erg', 'pink'. See QSM §4.2.1. Informative; not required for conformance."
     },
     "stewardship_phase": {
       "type": "string",

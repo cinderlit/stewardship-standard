@@ -10,7 +10,7 @@
 **DOI:** [10.5281/zenodo.20436569](https://doi.org/10.5281/zenodo.20436569)
 **Published:** 2026-05-28
 **Amended:** 2026-06-22 (v1.1.0 — see `CHANGELOG.md`)
-**Dependent Specs:** QSM v1.1.0, TSS v1.2.0, QSM-FAI v1.3.0
+**Dependent Specs:** QSM v1.2.0, TSS v1.2.0, QSM-FAI v1.3.0
 
 ---
 
@@ -289,7 +289,8 @@ A conformant implementation SHOULD be able to represent:
 #### 7.1.1 Relationship to QSM needs frameworks *(added v1.1.0)*
 
 THRIVE deliberately does not prescribe a needs-tiering theory of its own — see QSM §4.2.1,
-which names the needs frameworks (Max-Neef, ERG, Pink, WELL) that QSM-conformant implementations
+which names the needs frameworks (Max-Neef, ERG, Pink, and Building Performance with WELL as an optional overlay) that QSM-conformant
+implementations
 commonly select per context type, and notes that SELF contexts most often use Max-Neef's
 fundamental human needs. Where a THRIVE SelfContext is also a QSM Context (per §13), the capacity dimensions
 above SHOULD be interpretable against that Context's declared `needs_framework` rather than
@@ -445,7 +446,7 @@ A system MAY claim conformance if it satisfies the following.
 
 | Document | Role |
 |---|---|
-| **QSM v1.1.0** | Core ontology and stewardship model |
+| **QSM v1.2.0** | Core ontology and stewardship model |
 | **TSS v1.2.0** | Normative umbrella and audit framework |
 | **THRIVE v1.1.0** | Self and wellness context layer |
 | **QSM-FAI v1.3.0** | Fiduciary AI interface for acting within the stack |

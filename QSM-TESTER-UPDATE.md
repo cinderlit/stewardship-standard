@@ -29,7 +29,7 @@ Nothing you built or documented against the original stack is broken.
 
 **What's there now:** Max-Neef's taxonomy of nine fundamental human needs, used simultaneously rather than sequentially.
 
-The nine needs: Subsistence, Protection, Affection, Understanding, Participation, Leisure, Creation, Identity, Freedom.
+The nine needs: Subsistence, Protection, Affection, Understanding, Participation, Idleness (rest, play, leisure), Creation, Identity, Freedom.
 
 **Why we changed it:**
 

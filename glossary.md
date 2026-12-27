@@ -19,6 +19,7 @@ noted. In case of conflict, the cited spec governs.
 | **Delegate** | A human or agent acting under authorized scope. | TSS |
 | **Delegation Chain** | The ordered list of stewards/agents who have authorized an agent to act. Must include at least one primary steward. | QSM-FAI |
 | **Dependency** | A relationship in which one entity relies on another. | QSM |
+| **Duties** | The five parts of a responsibility for a place catalogue sub-area: notice, plan, do, fund, check. One owner per responsibility; one or more parties per duty. | QSM |
 | **Entity** | Any person, place, system, asset, obligation, or meaningful object in scope. | QSM, TSS |
 | **Entity Set** | The bounded collection of people, places, systems, and relationships within a context. | QSM-FAI |
 | **Escalation Outbox** | A standing, queryable collection of unresolved escalations awaiting steward attention, classified under the Escalation Taxonomy. *Added v1.1.0.* | QSM-FAI |
@@ -26,8 +27,12 @@ noted. In case of conflict, the cited spec governs.
 | **Fiduciary Duty** | The legal and ethical obligations of care, loyalty, and disclosure owed by an agent to a principal. | QSM-FAI |
 | **Hardened Context** | A context with a fully populated steward profile, a validated ATLAS, and at least one TENURE cycle. HEARTH is the first. | QSM-FAI |
 | **HEARTH** | The Quantified Home context; the first hardened context and the normative reference implementation for the stack. | QSM-FAI, TSS |
+| **homeOf** | A derived relation, never stored: a HEARTH is the occupant of a Space that an ESTATE is maintainer of, or of a child of one. | QSM |
 | **Load** | The total burden of obligations, tasks, and emotional or cognitive demand on a Self. | THRIVE |
+| **maintainerOf** | Link from a HEARTH or ESTATE to a Space it keeps up; records the title holder (a specific context or `external`). | QSM |
 | **Need** | A condition required for stability, flourishing, wellbeing, or safe operation. | QSM, TSS, THRIVE |
+| **occupantOf** | Link from a HEARTH to the Space it lives in; records tenure (owned, rented, other). | QSM |
+| **Place catalogue** | The management categories shared by HEARTH and ESTATE, with each sub-area tagged occupant or maintainer. | QSM |
 | **Principal / Steward** | The person or entity with declared responsibility for an Entity Set; the party on whose behalf an agent acts. | QSM, TSS, QSM-FAI |
 | **Rationale** | A machine-readable justification linking an action or recommendation to one or more QSM model elements. | QSM-FAI |
 | **Recommendation** | An agent output that proposes but does not execute an action. | QSM-FAI |
@@ -39,6 +44,7 @@ noted. In case of conflict, the cited spec governs.
 | **Routine** | A recurring structure that stabilizes functioning. | THRIVE |
 | **ScenarioPattern** | A reusable contextual template (e.g., wildfire, storm/outage, caregiving week). | QSM, TSS |
 | **Self** | The person whose capacity, wellbeing, and responsibilities are being represented. | THRIVE |
+| **Space** | A place that contexts steward (parcel, building, unit, room); a thing, not a context type. | QSM |
 | **Stewardship Phase** | A Context's position in the LOCUS → ATLAS → TENURE lifecycle (establishing ground truth → mapping the option space → ongoing maintenance). *Added v1.2.0.* | TSS |
 | **Support** | A person, tool, routine, or resource that reduces friction or increases capacity. | THRIVE |
 | **Template / Instance** | A template Context (`is_template: true`) holds a non-steward-owned default domain map for its type; an instance duplicates a template under a new steward-owned Context. *Added v1.1.0.* | QSM |
@@ -51,8 +57,8 @@ noted. In case of conflict, the cited spec governs.
 | Type | Meaning | Source |
 |------|---------|--------|
 | **SELF** | Personal wellbeing, executive function, habits, life maintenance (see THRIVE). | QSM, TSS, THRIVE |
-| **HEARTH** | Home and household stewardship; first hardened context. | QSM, TSS |
-| **ESTATE** | Stewardship of a property or physical asset kept up over time, from one house to a portfolio. HEARTH and ESTATE are sibling context types. It carries two optional links, neither of which is nesting: `stewardedBy`, who is accountable for the property (a SELF, HEARTH, or CHARTER), and `homeOf`, the HEARTH that lives there (at most one at a time). A business that owns property is a CHARTER; the property is the ESTATE. | QSM, TSS |
+| **HEARTH** | Home and household stewardship; first hardened context. Default needs framework: Max-Neef, at household scale. | QSM, TSS |
+| **ESTATE** | Stewardship of a property or physical asset kept up over time, from one house to a portfolio. HEARTH and ESTATE are sibling context types. It carries two optional links, neither of which is nesting: `stewardedBy`, who is accountable for the property (a SELF, HEARTH, CHARTER, or CREST), and `maintainerOf`, the Spaces it keeps up; `homeOf` (the HEARTH that lives there) is derived, not stored. Default needs framework: Building Performance, with WELL as an optional overlay. A business that owns property is a CHARTER; the property is the ESTATE. | QSM, TSS |
 | **CHARTER** | Organizational governance or leadership context. | QSM, TSS |
 | **CREST** | Recurring, seasonal, or episodic responsibility context — distinguished from ESTATE by shape (cyclical/dormant-between-cycles), not scale. | QSM, TSS |
 | **QSM_META** | Singleton, non-steward-owned governance context representing the standard/ontology domain itself, not a stewarded entity. Not a valid target for agent action. *Added v1.1.0.* | QSM, TSS, QSM-FAI |

@@ -9,7 +9,7 @@
 
 <https://quantifiedstewardship.org/ontology/qsm>
     a owl:Ontology ;
-    owl:versionInfo "2026-07-09.3" ;
+    owl:versionInfo "2026-12-27.1" ;
     owl:priorVersion <https://quantifiedstewardship.org/ontology/qsm/3.0.0> ;
     rdfs:label "Quantified Stewardship Model Ontology (v4 — reconciled)" ;
     rdfs:comment "Reconciled to ADR-0010: six context types incl. ESTATE, CREST as distributed-authority governance (not community), ROOTS removed (closed dead branch), transitive part-of declared. Generated from qsm-ontology.yaml. Supersedes v3, which carried the pre-ADR-0010 taxonomy." .
@@ -28,19 +28,50 @@ qsm:DevelopmentalFramework a owl:Class ; rdfs:label "Developmental Stage Framewo
 qsm:ManagementCategory a owl:Class ; rdfs:label "Management Category" .
 qsm:SensitivityTier a owl:Class ; rdfs:label "Sensitivity Tier (TLP)" .
 qsm:Family a owl:Class ; rdfs:label "Portfolio Family" .
+qsm:Space a owl:Class ; rdfs:subClassOf qsm:Entity ; rdfs:label "Space" .
+qsm:Space rdfs:comment "hierarchy: ParentSpace. Land is a top-level parcel Space. Land Systems (well, septic, irrigation, drainage) are housed in a parcel (House); trees, fencing and paths are Assets it contains (Contain)." .
+qsm:Space rdfs:comment "scope rule: model only what you steward" .
+qsm:Space rdfs:comment "objectives owned by: the maintaining context" .
+qsm:Space rdfs:comment "objectives roll up to: the maintainer's L1 Intent" .
+qsm:SpaceKind a owl:Class ; rdfs:label "Space Kind" .
+qsm:spaceKind a owl:ObjectProperty ; rdfs:domain qsm:Space ; rdfs:range qsm:SpaceKind ; rdfs:label "space kind" .
+qsm:spaceKind_parcel a owl:NamedIndividual, qsm:SpaceKind ; rdfs:label "parcel" .
+qsm:spaceKind_building a owl:NamedIndividual, qsm:SpaceKind ; rdfs:label "building" .
+qsm:spaceKind_unit a owl:NamedIndividual, qsm:SpaceKind ; rdfs:label "unit" .
+qsm:spaceKind_room a owl:NamedIndividual, qsm:SpaceKind ; rdfs:label "room" .
+qsm:requirements a owl:DatatypeProperty ; rdfs:domain qsm:Space ; rdfs:range xsd:string ; rdfs:label "requirements" .
+qsm:designIntent a owl:DatatypeProperty ; rdfs:domain qsm:Space ; rdfs:range xsd:string ; rdfs:label "design intent" .
+qsm:targetCondition a owl:DatatypeProperty ; rdfs:domain qsm:Space ; rdfs:range xsd:string ; rdfs:label "target condition" .
+qsm:Responsibility a owl:Class ; rdfs:label "Responsibility" ; rdfs:comment "unit: sub-area responsibility" .
+qsm:Duty a owl:Class ; rdfs:label "Duty" .
+qsm:duty_notice a owl:NamedIndividual, qsm:Duty ; rdfs:label "notice" .
+qsm:duty_plan a owl:NamedIndividual, qsm:Duty ; rdfs:label "plan" .
+qsm:duty_do a owl:NamedIndividual, qsm:Duty ; rdfs:label "do" .
+qsm:duty_fund a owl:NamedIndividual, qsm:Duty ; rdfs:label "fund" .
+qsm:duty_check a owl:NamedIndividual, qsm:Duty ; rdfs:label "check" .
+qsm:SubArea a owl:Class ; rdfs:label "Sub-area" .
+qsm:responsibilityOwner a owl:ObjectProperty ; rdfs:domain qsm:Responsibility ; rdfs:label "responsibility owner" ; rdfs:comment "exactly one party" .
+qsm:Responsibility rdfs:subClassOf [ a owl:Restriction ; owl:onProperty qsm:responsibilityOwner ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+qsm:responsibilityFor a owl:ObjectProperty ; rdfs:domain qsm:Responsibility ; rdfs:range qsm:SubArea ; rdfs:label "responsibility for" .
+qsm:DutyAllocation a owl:Class ; rdfs:label "Duty Allocation" .
+qsm:allocationOf a owl:ObjectProperty ; rdfs:domain qsm:DutyAllocation ; rdfs:range qsm:Responsibility ; rdfs:label "allocation of" .
+qsm:duty a owl:ObjectProperty ; rdfs:domain qsm:DutyAllocation ; rdfs:range qsm:Duty ; rdfs:label "duty" .
+qsm:dutyParty a owl:ObjectProperty ; rdfs:domain qsm:DutyAllocation ; rdfs:label "duty party" ; rdfs:comment "one or more (household members, landlord, HOA, contractor, an ESTATE); defaults: occupant: owner and all duties default to the occupying HEARTH; maintainer: owner of a maintainer sub-area defaults to the maintainer, as do all duties; non_maintaining_occupant: a HEARTH that is occupantOf a Space but not its maintainerOf ALSO holds notice and check on maintainer items; the owner stays the maintainer" .
 
 # ===== SECTION 2: CONTEXT TYPES (ADR-0010) =====
 qsm:SELF a owl:Class ; rdfs:subClassOf qsm:StewardedContext ; rdfs:label "Self" ;
     rdfs:comment "Personal stewardship — capacity, load, needs, routines, recovery. Authority: individual." .
 qsm:HEARTH a owl:Class ; rdfs:subClassOf qsm:StewardedContext ; rdfs:label "Household" ;
-    rdfs:comment "Household/home stewardship. First hardened context; normative reference implementation. Authority: household." .
+    rdfs:comment "Household stewardship: the people in a dwelling, owned or rented. A HEARTH is the occupantOf a Space, and also its maintainerOf when it keeps the place up itself. First hardened context; normative reference implementation. Authority: household." .
 qsm:CHARTER a owl:Class ; rdfs:subClassOf qsm:StewardedContext ; rdfs:label "Charter" ;
     rdfs:comment "Organizational/venture governance — authority held by a single steward. Has a template/instance pattern (tpl_charter → Excentropy, etc.). Authority: single_steward." .
 qsm:CREST a owl:Class ; rdfs:subClassOf qsm:StewardedContext ; rdfs:label "Crest" ;
     rdfs:subClassOf qsm:CHARTER ;
     rdfs:comment "Governance whose authority is DISTRIBUTED across a board/collective/community (HOA, civic org). The distributed-authority variant of CHARTER. Distinguished from ESTATE by nature of entity (governance body vs. asset), not scale. Canonical example: WoodcrestWA. Authority: distributed_board_or_collective." .
 qsm:ESTATE a owl:Class ; rdfs:subClassOf qsm:StewardedContext ; rdfs:label "Estate" ;
-    rdfs:comment "Property/asset stewardship, single-property through portfolio scale. Held by identified steward(s). Does not contain other contexts. A sibling of HEARTH, with two optional links, neither of them nesting: stewardedBy (who is accountable for the property: SELF, HEARTH or CHARTER) and homeOf (the HEARTH that lives there, at most one at a time). Canonical example: 14143. Authority: owner_or_co_owners." .
+    rdfs:comment "Property/asset stewardship, single-property through portfolio scale. Held by identified steward(s). Does not contain other contexts. A sibling of HEARTH, with two optional stored links, neither of them nesting: stewardedBy (who is accountable for the property: SELF, HEARTH, CHARTER or CREST) and maintainerOf (the Spaces it keeps up; an ESTATE maintains directly, never through a CHARTER). Legal title is a fact on the maintainerOf link. Canonical example: 14143. Authority: owner_or_co_owners." .
+qsm:ESTATE rdfs:comment "derived homeOf: a HEARTH is the occupantOf a Space that this ESTATE is the maintainerOf, or a child of one (computed, never stored)" .
+qsm:ESTATE rdfs:comment "constraint: at most one occupying HEARTH per Space at a time" .
 qsm:QSM_META a owl:Class ; rdfs:subClassOf qsm:Context ; rdfs:label "QSM-Meta" ;
     rdfs:comment "Singleton, non-steward-owned governance context representing the standard/ontology domain itself. Excluded from the 5-type stewarded count. Authority: none_singleton." .
 
@@ -65,15 +96,50 @@ qsm:prospectiveParentOf a owl:ObjectProperty ; rdfs:label "prospective parent of
 qsm:peerOf a owl:ObjectProperty, owl:SymmetricProperty ; rdfs:label "peer of" .
 qsm:instanceOf a owl:ObjectProperty ; rdfs:label "instance of" .
 # context links (optional, never nesting)
+qsm:occupantOf a owl:ObjectProperty ; rdfs:label "occupant of" ;
+    rdfs:domain qsm:HEARTH ;
+    rdfs:range qsm:Space ;
+    rdfs:comment "the Space the household lives in" .
+qsm:maintainerOf a owl:ObjectProperty ; rdfs:label "maintainer of" ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( qsm:HEARTH qsm:ESTATE ) ] ;
+    rdfs:range qsm:Space ;
+    rdfs:comment "Spaces this context keeps up, e.g. an owned home" .
 qsm:stewardedBy a owl:ObjectProperty ; rdfs:label "stewarded by" ;
     rdfs:domain qsm:ESTATE ;
-    rdfs:range [ a owl:Class ; owl:unionOf ( qsm:SELF qsm:HEARTH qsm:CHARTER ) ] ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( qsm:SELF qsm:HEARTH qsm:CHARTER qsm:CREST ) ] ;
     rdfs:comment "who is accountable for the property" .
-qsm:homeOf a owl:ObjectProperty ; rdfs:label "home of" ;
-    rdfs:domain qsm:ESTATE ;
-    rdfs:range qsm:HEARTH ;
-    rdfs:comment "the HEARTH that lives there, at most one at a time" .
-qsm:ESTATE rdfs:subClassOf [ a owl:Restriction ; owl:onProperty qsm:homeOf ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] .
+qsm:Occupancy a owl:Class ; rdfs:label "Occupancy" ;
+    rdfs:comment "Reified form of qsm:occupantOf; carries the attributes of the link." .
+qsm:occupant a owl:ObjectProperty ; rdfs:label "occupant" ;
+    rdfs:domain qsm:Occupancy ;
+    rdfs:range qsm:HEARTH .
+qsm:occupiedSpace a owl:ObjectProperty ; rdfs:label "occupied space" ;
+    rdfs:domain qsm:Occupancy ;
+    rdfs:range qsm:Space .
+qsm:SpaceMaintenance a owl:Class ; rdfs:label "Space Maintenance" ;
+    rdfs:comment "Reified form of qsm:maintainerOf; carries the attributes of the link." .
+qsm:maintainer a owl:ObjectProperty ; rdfs:label "maintainer" ;
+    rdfs:domain qsm:SpaceMaintenance ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( qsm:HEARTH qsm:ESTATE ) ] .
+qsm:maintainedSpace a owl:ObjectProperty ; rdfs:label "maintained space" ;
+    rdfs:domain qsm:SpaceMaintenance ;
+    rdfs:range qsm:Space .
+qsm:startedOn a owl:DatatypeProperty ; rdfs:label "started on" ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( qsm:Occupancy qsm:SpaceMaintenance ) ] ;
+    rdfs:range xsd:date ;
+    rdfs:comment "optional" .
+qsm:endedOn a owl:DatatypeProperty ; rdfs:label "ended on" ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( qsm:Occupancy qsm:SpaceMaintenance ) ] ;
+    rdfs:range xsd:date ;
+    rdfs:comment "optional" .
+qsm:tenure a owl:DatatypeProperty ; rdfs:label "tenure" ;
+    rdfs:domain qsm:Occupancy ;
+    rdfs:range xsd:string ;
+    rdfs:comment "values: owned | rented | other" .
+qsm:titleHolder a owl:DatatypeProperty ; rdfs:label "title holder" ;
+    rdfs:domain qsm:SpaceMaintenance ;
+    rdfs:range xsd:string ;
+    rdfs:comment "The value is a context id or \"external\", stored as a string." .
 
 # ===== SECTION 4: DATA PROPERTIES =====
 qsm:status a owl:DatatypeProperty ; rdfs:range xsd:string .
@@ -99,9 +165,9 @@ qsm:phase_TENURE a owl:NamedIndividual, qsm:Phase ; rdfs:label "TENURE" ; rdfs:c
 qsm:Q1 a owl:NamedIndividual, qsm:Question ; rdfs:label "Q1 Purpose" .
 qsm:Q2 a owl:NamedIndividual, qsm:Question ; rdfs:label "Q2 Awareness" .
 qsm:Q3 a owl:NamedIndividual, qsm:Question ; rdfs:label "Q3 Action" .
-qsm:nf_max_neef a owl:NamedIndividual, qsm:NeedsFramework ; rdfs:label "max_neef" ; rdfs:comment "binds to SELF" .
-qsm:nf_building_performance a owl:NamedIndividual, qsm:NeedsFramework ; rdfs:label "building_performance" ; rdfs:comment "binds to HEARTH" .
-qsm:nf_well a owl:NamedIndividual, qsm:NeedsFramework ; rdfs:label "well" ; rdfs:comment "binds to ESTATE" .
+qsm:nf_max_neef a owl:NamedIndividual, qsm:NeedsFramework ; rdfs:label "max_neef" ; rdfs:comment "binds to SELF, HEARTH" .
+qsm:nf_building_performance a owl:NamedIndividual, qsm:NeedsFramework ; rdfs:label "building_performance" ; rdfs:comment "binds to ESTATE" .
+qsm:nf_well a owl:NamedIndividual, qsm:NeedsFramework ; rdfs:label "well" ; rdfs:comment "overlay for ESTATE" .
 qsm:nf_erg a owl:NamedIndividual, qsm:NeedsFramework ; rdfs:label "erg" ; rdfs:comment "binds to CHARTER" .
 qsm:nf_maslow a owl:NamedIndividual, qsm:NeedsFramework ; rdfs:label "maslow" ; rdfs:comment "binds to (non-SELF, legacy)" .
 qsm:nf_pink a owl:NamedIndividual, qsm:NeedsFramework ; rdfs:label "pink" ; rdfs:comment "binds to (optional)" .
@@ -214,204 +280,6 @@ qsm:mc_SELF_planning_self_governance a owl:NamedIndividual, qsm:ManagementCatego
     qsm:governedByLayer qsm:L2 ;
     qsm:governingQuestion "Am I governing my time, commitments, and choices in alignment with who I intend to become?" ;
     qsm:competenceThreshold "Calendar designed around priorities; attention protected; goals and boundaries documented; decision rights clear; retrospectives active" .
-qsm:mc_HEARTH_home_systems_infrastructure_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Home Systems & Infrastructure Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Are all home systems functional, maintained, and operating within spec?" ;
-    qsm:competenceThreshold "All systems operational; maintenance schedules active; utilities monitored; no critical deferred maintenance; service history current" .
-qsm:mc_HEARTH_property_structural_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Property & Structural Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Is the property's structural integrity and envelope maintained at a sound baseline?" ;
-    qsm:competenceThreshold "No deferred structural issues; roof/foundation/envelope sound; asset register current; maintenance vendor relationships active" .
-qsm:mc_HEARTH_household_financial_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Household Financial Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Can the household meet all financial obligations and maintain its systems?" ;
-    qsm:competenceThreshold "Household budget active; all bills current; maintenance budget allocated; emergency fund in place; insurance current; shared financial agreements documented" .
-qsm:mc_HEARTH_safety_security_emergency_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Safety, Security & Emergency Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Is the household protected from foreseeable physical risks and emergencies?" ;
-    qsm:competenceThreshold "Security systems active; emergency plan documented; runbooks for key scenarios; all members briefed; risks reviewed annually" .
-qsm:mc_HEARTH_health_care_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Health & Care Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Are all household members receiving appropriate care and health maintenance?" ;
-    qsm:competenceThreshold "All members' medical care current; medications managed; dependent care plans in place; health records organized; care load fairly distributed" .
-qsm:mc_HEARTH_household_information_documentation_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Household Information & Documentation Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L4 ;
-    qsm:governingQuestion "Can any household member find and use what they need, without a single point of failure?" ;
-    qsm:competenceThreshold "All home systems documented; appliance manuals organized; service history recorded; emergency info current; any member could operate the home solo for 30 days" .
-qsm:mc_HEARTH_food_provisioning_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Food & Provisioning Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L3 ;
-    qsm:governingQuestion "Are all household members adequately fed and provisioned consistently?" ;
-    qsm:competenceThreshold "Pantry system active; meal planning consistent; no stockouts of essentials; dietary needs of all members met; procurement system reliable" .
-qsm:mc_HEARTH_household_operations_coordination_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Household Operations & Coordination Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Is the household operating smoothly with fair, sustainable distribution of labor?" ;
-    qsm:competenceThreshold "Chore system functioning; labor fairly distributed; recurring tasks tracked; nothing critical falling through cracks; RACI clear" .
-qsm:mc_HEARTH_technology_systems_integration_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Technology & Systems Integration Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Are the home's technology and automation systems integrated and serving the household?" ;
-    qsm:competenceThreshold "Smart home systems configured; automation serving daily needs; AV/entertainment functioning; network reliable; integrations maintained" .
-qsm:mc_HEARTH_home_identity_environment_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Home Identity & Environment Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Does the home environment actively support how we want to live — aesthetically and sensorially?" ;
-    qsm:competenceThreshold "Home aesthetic intentional; spaces designed for function and beauty; sensory environment managed; environment actively curated" .
-qsm:mc_HEARTH_household_culture_relationship_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Household Culture & Relationship Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Do household members feel genuinely comfortable, connected, and respected in this home?" ;
-    qsm:competenceThreshold "Household norms agreed and revisited; conflict resolution process active; shared rituals present; all voices heard; household values articulated" .
-qsm:mc_HEARTH_community_social_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Community & Social Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Is the household connected to and comfortable within its surrounding community?" ;
-    qsm:competenceThreshold "Neighbor relationships active; social obligations managed; hospitality practiced; community involvement present" .
-qsm:mc_HEARTH_home_improvement_project_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Home Improvement & Project Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Is the home improving and adapting over time in line with our vision and resources?" ;
-    qsm:competenceThreshold "Project backlog managed; current projects tracked; improvement budget allocated; contractor relationships established; completed projects documented" .
-qsm:mc_HEARTH_household_governance_decision_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Household Governance & Decision Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Are household decisions made well, fairly, and with clear authority — enabling adaptation?" ;
-    qsm:competenceThreshold "Decision rights clear; household goals set; priorities agreed; major decisions documented; governance reviewed periodically" .
-qsm:mc_HEARTH_values_vision_legacy_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Values, Vision & Legacy Management" ;
-    qsm:stewardshipContext qsm:HEARTH ;
-    qsm:governedByLayer qsm:L4 ;
-    qsm:governingQuestion "Is this home being built as something meaningful — adapting to reflect our deepest values?" ;
-    qsm:competenceThreshold "Household values documented; home vision articulated; estate planning initiated; legacy managed" .
-qsm:mc_ESTATE_indoor_air_quality_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Indoor Air Quality Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L7 ;
-    qsm:governingQuestion "Is the indoor air quality at all estate areas meeting health standards continuously?" ;
-    qsm:competenceThreshold "Air quality monitoring active in key zones; filtration systems specified and maintained; ventilation rates adequate; VOC and particulate levels below thresholds" .
-qsm:mc_ESTATE_ventilation_fresh_air_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Ventilation & Fresh Air Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Is fresh, clean outdoor air delivered consistently throughout the estate?" ;
-    qsm:competenceThreshold "Ventilation rates verified by zone; mechanical ventilation maintained; natural ventilation paths unobstructed; outdoor air quality monitored and filtered" .
-qsm:mc_ESTATE_water_quality_treatment_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Water Quality & Treatment Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L6 ;
-    qsm:governingQuestion "Is the water supply at all points of use meeting health and quality standards?" ;
-    qsm:competenceThreshold "Water tested regularly at point of use; filtration systems maintained; softening/treatment systems operational; water quality records maintained" .
-qsm:mc_ESTATE_water_systems_features_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Water Systems & Features Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Are all water systems and features maintained for safety, function, and quality?" ;
-    qsm:competenceThreshold "Pool/spa water tested and treated to standard; plumbing leak-free; water features operational; Legionella risk managed; irrigation functional" .
-qsm:mc_ESTATE_estate_food_nutrition_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Estate Food & Nutrition Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Are estate occupants supported in accessing high-quality, nutritious food aligned with their values?" ;
-    qsm:competenceThreshold "Food philosophy documented; nutritional standards defined; sourcing partnerships established; chef/kitchen team briefed; dietary needs of all occupants met" .
-qsm:mc_ESTATE_kitchen_dining_environment_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Kitchen & Dining Environment Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Are kitchen systems and dining environments supporting healthy eating and social connection?" ;
-    qsm:competenceThreshold "Kitchen systems functional; food safety standards met; dining spaces designed for connection; food storage adequate; kitchen equipment maintained" .
-qsm:mc_ESTATE_daylighting_natural_view_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Daylighting & Natural View Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Are estate spaces optimized for natural daylight and outdoor views while managing glare?" ;
-    qsm:competenceThreshold "Daylight levels measured in key spaces; window treatments managed for light/glare; views to outdoors maintained; seasonal light management active" .
-qsm:mc_ESTATE_circadian_artificial_lighting_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Circadian & Artificial Lighting Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Does artificial lighting support circadian health and appropriate task/ambient needs?" ;
-    qsm:competenceThreshold "Lighting systems calibrated for circadian rhythms; wake/sleep lighting schedules programmed; task lighting adequate; color temperature controlled by time of day" .
-qsm:mc_ESTATE_fitness_recreation_facility_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Fitness & Recreation Facility Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Are estate fitness and recreation facilities maintained, safe, and actively used?" ;
-    qsm:competenceThreshold "All fitness equipment operational and safe; pool managed to standards; courts/fields maintained; fitness programming available; usage tracked" .
-qsm:mc_ESTATE_grounds_landscape_active_circulation_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Grounds, Landscape & Active Circulation Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Do estate grounds support movement, nature access, and healthy outdoor environments?" ;
-    qsm:competenceThreshold "Grounds maintained to standard; walking/movement paths functional; landscape healthy and seasonal; outdoor comfort features operational; nature access integrated" .
-qsm:mc_ESTATE_climate_control_thermal_comfort_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Climate Control & Thermal Comfort Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L7 ;
-    qsm:governingQuestion "Are estate spaces maintained within optimal thermal comfort ranges for occupant health?" ;
-    qsm:competenceThreshold "Temperature and humidity monitored by zone; individual preferences logged and honored; HVAC calibrated for comfort; seasonal transitions managed proactively" .
-qsm:mc_ESTATE_outdoor_thermal_comfort_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Outdoor Thermal Comfort Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Are outdoor estate spaces comfortable for year-round occupant use?" ;
-    qsm:competenceThreshold "Shading structures maintained; outdoor heating/cooling operational; seasonal adjustments made; outdoor furniture and spaces weather-appropriate" .
-qsm:mc_ESTATE_acoustic_environment_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Acoustic Environment Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Are estate spaces acoustically optimized — quiet where needed, vibrant where desired?" ;
-    qsm:competenceThreshold "Acoustic standards defined by room type; noise levels monitored; sound isolation functioning; AV and music systems maintained; mechanical noise controlled" .
-qsm:mc_ESTATE_chemical_safety_material_health_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Chemical Safety & Material Health Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Are materials, products, and chemicals throughout the estate meeting health and safety standards?" ;
-    qsm:competenceThreshold "Procurement standards for materials documented; cleaning chemicals health-reviewed; VOC standards for finishes applied; hazardous materials inventory maintained" .
-qsm:mc_ESTATE_mental_wellness_restorative_environment_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Mental Wellness & Restorative Environment Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L2 ;
-    qsm:governingQuestion "Does the estate provide environments that actively support mental recovery and cognitive health?" ;
-    qsm:competenceThreshold "Quiet/restorative spaces designated and maintained; biophilic design elements active; nature access easy; technology-free zones established; stress-reduction amenities functional" .
-qsm:mc_ESTATE_staff_occupant_wellbeing_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Staff & Occupant Wellbeing Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Are all estate staff and occupants actively supported in their physical and mental wellbeing?" ;
-    qsm:competenceThreshold "Staff wellbeing checked regularly; occupant needs assessed and responded to; wellbeing programming in place; caregiver burden managed; burnout signals monitored" .
-qsm:mc_ESTATE_occupant_experience_social_environment_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Occupant Experience & Social Environment Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Does the estate actively support meaningful social connection and community among occupants?" ;
-    qsm:competenceThreshold "Social spaces designed and maintained; gatherings programmed; occupant preferences known; hospitality culture active and consistent" .
-qsm:mc_ESTATE_estate_external_community_relations_management a owl:NamedIndividual, qsm:ManagementCategory ;
-    rdfs:label "Estate External Community & Relations Management" ;
-    qsm:stewardshipContext qsm:ESTATE ;
-    qsm:governedByLayer qsm:L5 ;
-    qsm:governingQuestion "Is the estate a responsible neighbor and engaged member of its surrounding community?" ;
-    qsm:competenceThreshold "Community relationships active; external obligations managed; estate's impact on neighbors managed; civic and social presence maintained" .
 qsm:mc_CHARTER_revenue_cash_flow_management a owl:NamedIndividual, qsm:ManagementCategory ;
     rdfs:label "Revenue & Cash Flow Management" ;
     qsm:stewardshipContext qsm:CHARTER ;
@@ -514,6 +382,708 @@ qsm:mc_CHARTER_legacy_succession_impact_management a owl:NamedIndividual, qsm:Ma
     qsm:governedByLayer qsm:L4 ;
     qsm:governingQuestion "Is the business building something that will endure and create lasting impact?" ;
     qsm:competenceThreshold "Succession plan drafted; key-person dependencies reduced; impact measurement in place; exit/handoff options considered" .
+# place catalogue: category individuals by context, then sub-areas by side
+qsm:subAreaOf a owl:ObjectProperty ; rdfs:domain qsm:SubArea ; rdfs:range qsm:ManagementCategory ; rdfs:label "sub-area of" .
+qsm:side a owl:DatatypeProperty ; rdfs:domain qsm:SubArea ; rdfs:range xsd:string ; rdfs:label "side" ; rdfs:comment "values: occupant | maintainer" .
+qsm:occupantThreshold a owl:DatatypeProperty ; rdfs:domain qsm:ManagementCategory ; rdfs:range xsd:string ; rdfs:label "occupant threshold" .
+qsm:maintainerThreshold a owl:DatatypeProperty ; rdfs:domain qsm:ManagementCategory ; rdfs:range xsd:string ; rdfs:label "maintainer threshold" .
+qsm:mc_HEARTH_home_systems_infrastructure_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Home Systems & Infrastructure Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Are all home systems functional, maintained, and operating within spec?" ;
+    qsm:occupantThreshold "Utilities monitored; utility accounts and internet service active" ;
+    qsm:maintainerThreshold "All systems operational; maintenance schedules active; no critical deferred maintenance; service history current" ;
+    qsm:competenceThreshold "Occupant: Utilities monitored; utility accounts and internet service active; Maintainer: All systems operational; maintenance schedules active; no critical deferred maintenance; service history current" .
+qsm:mc_ESTATE_home_systems_infrastructure_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Home Systems & Infrastructure Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Are all home systems functional, maintained, and operating within spec?" ;
+    qsm:maintainerThreshold "All systems operational; maintenance schedules active; no critical deferred maintenance; service history current" ;
+    qsm:competenceThreshold "Maintainer: All systems operational; maintenance schedules active; no critical deferred maintenance; service history current" .
+qsm:mcsa_home_systems_infrastructure_management_hvac_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "HVAC management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_systems_infrastructure_management, qsm:mc_ESTATE_home_systems_infrastructure_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_systems_infrastructure_management_plumbing_water_systems a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Plumbing & water systems" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_systems_infrastructure_management, qsm:mc_ESTATE_home_systems_infrastructure_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_systems_infrastructure_management_electrical_power a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Electrical & power" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_systems_infrastructure_management, qsm:mc_ESTATE_home_systems_infrastructure_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_systems_infrastructure_management_building_network_wiring a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Building network wiring" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_systems_infrastructure_management, qsm:mc_ESTATE_home_systems_infrastructure_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_systems_infrastructure_management_life_safety_systems a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Life safety systems" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_systems_infrastructure_management, qsm:mc_ESTATE_home_systems_infrastructure_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_systems_infrastructure_management_utility_service_metering a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Utility service & metering" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_systems_infrastructure_management, qsm:mc_ESTATE_home_systems_infrastructure_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_systems_infrastructure_management_internet_service_router a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Internet service & router" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_systems_infrastructure_management ;
+    qsm:side "occupant" .
+qsm:mcsa_home_systems_infrastructure_management_utility_accounts a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Utility accounts" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_systems_infrastructure_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_property_structural_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Property & Structural Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Is the property's structural integrity and envelope maintained at a sound baseline?" ;
+    qsm:occupantThreshold "Household belongings register current; pests, damp and damage reported" ;
+    qsm:maintainerThreshold "No deferred structural issues; roof/foundation/envelope sound; asset register current; maintenance vendor relationships active" ;
+    qsm:competenceThreshold "Occupant: Household belongings register current; pests, damp and damage reported; Maintainer: No deferred structural issues; roof/foundation/envelope sound; asset register current; maintenance vendor relationships active" .
+qsm:mc_ESTATE_property_structural_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Property & Structural Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Is the property's structural integrity and envelope maintained at a sound baseline?" ;
+    qsm:maintainerThreshold "No deferred structural issues; roof/foundation/envelope sound; asset register current; maintenance vendor relationships active" ;
+    qsm:competenceThreshold "Maintainer: No deferred structural issues; roof/foundation/envelope sound; asset register current; maintenance vendor relationships active" .
+qsm:mcsa_property_structural_management_building_envelope_roof_walls_windows_doors a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Building envelope (roof, walls, windows, doors)" ;
+    qsm:subAreaOf qsm:mc_HEARTH_property_structural_management, qsm:mc_ESTATE_property_structural_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_property_structural_management_foundation_structure a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Foundation & structure" ;
+    qsm:subAreaOf qsm:mc_HEARTH_property_structural_management, qsm:mc_ESTATE_property_structural_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_property_structural_management_pest_moisture_remediation a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Pest & moisture remediation" ;
+    qsm:subAreaOf qsm:mc_HEARTH_property_structural_management, qsm:mc_ESTATE_property_structural_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_property_structural_management_building_asset_register a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Building asset register" ;
+    qsm:subAreaOf qsm:mc_HEARTH_property_structural_management, qsm:mc_ESTATE_property_structural_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_property_structural_management_vendor_contractor_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Vendor & contractor management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_property_structural_management, qsm:mc_ESTATE_property_structural_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_property_structural_management_reporting_pests_damp_and_damage a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Reporting pests, damp and damage" ;
+    qsm:subAreaOf qsm:mc_HEARTH_property_structural_management ;
+    qsm:side "occupant" .
+qsm:mcsa_property_structural_management_household_belongings_register a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Household belongings register" ;
+    qsm:subAreaOf qsm:mc_HEARTH_property_structural_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_household_financial_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Household Financial Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Can all financial obligations be met and the home's systems maintained?" ;
+    qsm:occupantThreshold "Household budget active; all bills current; emergency fund in place; renters or contents insurance current; shared financial agreements documented" ;
+    qsm:maintainerThreshold "Maintenance budget allocated; building insurance current" ;
+    qsm:competenceThreshold "Occupant: Household budget active; all bills current; emergency fund in place; renters or contents insurance current; shared financial agreements documented; Maintainer: Maintenance budget allocated; building insurance current" .
+qsm:mc_ESTATE_household_financial_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Household Financial Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Can all financial obligations be met and the home's systems maintained?" ;
+    qsm:maintainerThreshold "Maintenance budget allocated; building insurance current" ;
+    qsm:competenceThreshold "Maintainer: Maintenance budget allocated; building insurance current" .
+qsm:mcsa_household_financial_management_maintenance_reserves_budget a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Maintenance & reserves budget" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_financial_management, qsm:mc_ESTATE_household_financial_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_household_financial_management_building_insurance a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Building insurance" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_financial_management, qsm:mc_ESTATE_household_financial_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_household_financial_management_household_budget a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Household budget" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_financial_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_financial_management_bill_subscription_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Bill & subscription management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_financial_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_financial_management_renters_contents_insurance a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Renters/contents insurance" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_financial_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_financial_management_partnership_financial_agreements a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Partnership financial agreements" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_financial_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_safety_security_emergency_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Safety, Security & Emergency Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Are people and property protected from foreseeable physical risks and emergencies?" ;
+    qsm:occupantThreshold "Emergency plan documented; runbooks for key scenarios; all members briefed; risks reviewed annually" ;
+    qsm:maintainerThreshold "Security systems active; fire and CO detection working; environmental hazards assessed; risks reviewed annually" ;
+    qsm:competenceThreshold "Occupant: Emergency plan documented; runbooks for key scenarios; all members briefed; risks reviewed annually; Maintainer: Security systems active; fire and CO detection working; environmental hazards assessed; risks reviewed annually" .
+qsm:mc_ESTATE_safety_security_emergency_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Safety, Security & Emergency Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Are people and property protected from foreseeable physical risks and emergencies?" ;
+    qsm:maintainerThreshold "Security systems active; fire and CO detection working; environmental hazards assessed; risks reviewed annually" ;
+    qsm:competenceThreshold "Maintainer: Security systems active; fire and CO detection working; environmental hazards assessed; risks reviewed annually" .
+qsm:mcsa_safety_security_emergency_management_locks_alarm_hardware a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Locks & alarm hardware" ;
+    qsm:subAreaOf qsm:mc_HEARTH_safety_security_emergency_management, qsm:mc_ESTATE_safety_security_emergency_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_safety_security_emergency_management_fire_co_detection_and_sprinklers a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Fire & CO detection and sprinklers" ;
+    qsm:subAreaOf qsm:mc_HEARTH_safety_security_emergency_management, qsm:mc_ESTATE_safety_security_emergency_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_safety_security_emergency_management_environmental_hazards_radon_lead_asbestos_mold a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Environmental hazards (radon, lead, asbestos, mold)" ;
+    qsm:subAreaOf qsm:mc_HEARTH_safety_security_emergency_management, qsm:mc_ESTATE_safety_security_emergency_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_safety_security_emergency_management_keys_access_alarm_use a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Keys, access & alarm use" ;
+    qsm:subAreaOf qsm:mc_HEARTH_safety_security_emergency_management ;
+    qsm:side "occupant" .
+qsm:mcsa_safety_security_emergency_management_alarm_testing_escape_plan a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Alarm testing & escape plan" ;
+    qsm:subAreaOf qsm:mc_HEARTH_safety_security_emergency_management ;
+    qsm:side "occupant" .
+qsm:mcsa_safety_security_emergency_management_emergency_preparedness_kit_plan_shutoff_locations_briefings a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Emergency preparedness (kit, plan, shutoff locations, briefings)" ;
+    qsm:subAreaOf qsm:mc_HEARTH_safety_security_emergency_management ;
+    qsm:side "occupant" .
+qsm:mcsa_safety_security_emergency_management_household_chemical_storage a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Household chemical storage" ;
+    qsm:subAreaOf qsm:mc_HEARTH_safety_security_emergency_management ;
+    qsm:side "occupant" .
+qsm:mcsa_safety_security_emergency_management_digital_privacy_security_for_household a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Digital & privacy security for household" ;
+    qsm:subAreaOf qsm:mc_HEARTH_safety_security_emergency_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_health_care_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Health & Care Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Are all household members receiving appropriate care and health maintenance?" ;
+    qsm:occupantThreshold "All members' medical care current; medications managed; dependent care plans in place; health records organized; care load fairly distributed" ;
+    qsm:competenceThreshold "Occupant: All members' medical care current; medications managed; dependent care plans in place; health records organized; care load fairly distributed" .
+qsm:mcsa_health_care_management_member_health_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Member health management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_health_care_management ;
+    qsm:side "occupant" .
+qsm:mcsa_health_care_management_dependent_care_children_elderly_pets a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Dependent care (children, elderly, pets)" ;
+    qsm:subAreaOf qsm:mc_HEARTH_health_care_management ;
+    qsm:side "occupant" .
+qsm:mcsa_health_care_management_medical_records a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Medical records" ;
+    qsm:subAreaOf qsm:mc_HEARTH_health_care_management ;
+    qsm:side "occupant" .
+qsm:mcsa_health_care_management_healthcare_scheduling a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Healthcare scheduling" ;
+    qsm:subAreaOf qsm:mc_HEARTH_health_care_management ;
+    qsm:side "occupant" .
+qsm:mcsa_health_care_management_mental_health_access a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Mental health access" ;
+    qsm:subAreaOf qsm:mc_HEARTH_health_care_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_household_information_documentation_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Household Information & Documentation Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L4 ;
+    qsm:governingQuestion "Can anyone responsible find and use what they need, without a single point of failure?" ;
+    qsm:occupantThreshold "Own appliance manuals organized; emergency info current; any member could operate the home solo for 30 days" ;
+    qsm:maintainerThreshold "All home systems documented; building appliance manuals organized; service history recorded" ;
+    qsm:competenceThreshold "Occupant: Own appliance manuals organized; emergency info current; any member could operate the home solo for 30 days; Maintainer: All home systems documented; building appliance manuals organized; service history recorded" .
+qsm:mc_ESTATE_household_information_documentation_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Household Information & Documentation Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L4 ;
+    qsm:governingQuestion "Can anyone responsible find and use what they need, without a single point of failure?" ;
+    qsm:maintainerThreshold "All home systems documented; building appliance manuals organized; service history recorded" ;
+    qsm:competenceThreshold "Maintainer: All home systems documented; building appliance manuals organized; service history recorded" .
+qsm:mcsa_household_information_documentation_management_home_system_runbooks a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Home system runbooks" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_information_documentation_management, qsm:mc_ESTATE_household_information_documentation_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_household_information_documentation_management_building_appliance_equipment_records a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Building appliance & equipment records" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_information_documentation_management, qsm:mc_ESTATE_household_information_documentation_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_household_information_documentation_management_building_service_warranty_records a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Building service & warranty records" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_information_documentation_management, qsm:mc_ESTATE_household_information_documentation_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_household_information_documentation_management_household_sops a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Household SOPs" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_information_documentation_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_information_documentation_management_emergency_information a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Emergency information" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_information_documentation_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_information_documentation_management_contact_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Contact management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_information_documentation_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_information_documentation_management_own_appliance_equipment_records a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Own appliance & equipment records" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_information_documentation_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_information_documentation_management_copy_of_home_system_runbooks a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Copy of home system runbooks" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_information_documentation_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_food_provisioning_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Food & Provisioning Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L3 ;
+    qsm:governingQuestion "Are all household members adequately fed and provisioned consistently?" ;
+    qsm:occupantThreshold "Pantry system active; meal planning consistent; no stockouts of essentials; dietary needs of all members met; procurement system reliable" ;
+    qsm:competenceThreshold "Occupant: Pantry system active; meal planning consistent; no stockouts of essentials; dietary needs of all members met; procurement system reliable" .
+qsm:mcsa_food_provisioning_management_grocery_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Grocery management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_food_provisioning_management ;
+    qsm:side "occupant" .
+qsm:mcsa_food_provisioning_management_pantry_consumables_inventory a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Pantry & consumables inventory" ;
+    qsm:subAreaOf qsm:mc_HEARTH_food_provisioning_management ;
+    qsm:side "occupant" .
+qsm:mcsa_food_provisioning_management_meal_planning a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Meal planning" ;
+    qsm:subAreaOf qsm:mc_HEARTH_food_provisioning_management ;
+    qsm:side "occupant" .
+qsm:mcsa_food_provisioning_management_dietary_standards a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Dietary standards" ;
+    qsm:subAreaOf qsm:mc_HEARTH_food_provisioning_management ;
+    qsm:side "occupant" .
+qsm:mcsa_food_provisioning_management_subscription_delivery_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Subscription & delivery management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_food_provisioning_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_household_operations_coordination_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Household Operations & Coordination Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Is the household operating smoothly with fair, sustainable distribution of labor?" ;
+    qsm:occupantThreshold "Chore system functioning; labor fairly distributed; recurring tasks tracked; nothing critical falling through cracks; duty allocation clear" ;
+    qsm:competenceThreshold "Occupant: Chore system functioning; labor fairly distributed; recurring tasks tracked; nothing critical falling through cracks; duty allocation clear" .
+qsm:mcsa_household_operations_coordination_management_chore_cleaning_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Chore & cleaning management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_operations_coordination_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_operations_coordination_management_household_scheduling a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Household scheduling" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_operations_coordination_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_operations_coordination_management_appointment_coordination a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Appointment coordination" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_operations_coordination_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_operations_coordination_management_household_duty_allocation a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Household duty allocation" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_operations_coordination_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_operations_coordination_management_recurring_task_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Recurring task management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_operations_coordination_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_technology_systems_integration_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Technology & Systems Integration Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Are the home's technology and automation systems integrated and serving the people who live there?" ;
+    qsm:occupantThreshold "Smart home systems configured; automation serving daily needs; AV/entertainment functioning; network reliable; integrations maintained" ;
+    qsm:maintainerThreshold "Built-in controls and building automation configured; integrations maintained" ;
+    qsm:competenceThreshold "Occupant: Smart home systems configured; automation serving daily needs; AV/entertainment functioning; network reliable; integrations maintained; Maintainer: Built-in controls and building automation configured; integrations maintained" .
+qsm:mc_ESTATE_technology_systems_integration_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Technology & Systems Integration Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Are the home's technology and automation systems integrated and serving the people who live there?" ;
+    qsm:maintainerThreshold "Built-in controls and building automation configured; integrations maintained" ;
+    qsm:competenceThreshold "Maintainer: Built-in controls and building automation configured; integrations maintained" .
+qsm:mcsa_technology_systems_integration_management_built_in_controls_building_automation_thermostats_bms a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Built-in controls & building automation (thermostats, BMS)" ;
+    qsm:subAreaOf qsm:mc_HEARTH_technology_systems_integration_management, qsm:mc_ESTATE_technology_systems_integration_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_technology_systems_integration_management_household_smart_home_automations a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Household smart home & automations" ;
+    qsm:subAreaOf qsm:mc_HEARTH_technology_systems_integration_management ;
+    qsm:side "occupant" .
+qsm:mcsa_technology_systems_integration_management_av_entertainment_systems a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "AV & entertainment systems" ;
+    qsm:subAreaOf qsm:mc_HEARTH_technology_systems_integration_management ;
+    qsm:side "occupant" .
+qsm:mcsa_technology_systems_integration_management_network_connectivity_household a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Network & connectivity (household)" ;
+    qsm:subAreaOf qsm:mc_HEARTH_technology_systems_integration_management ;
+    qsm:side "occupant" .
+qsm:mcsa_technology_systems_integration_management_device_subscription_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Device & subscription management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_technology_systems_integration_management ;
+    qsm:side "occupant" .
+qsm:mcsa_technology_systems_integration_management_integration_maintenance a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Integration maintenance" ;
+    qsm:subAreaOf qsm:mc_HEARTH_technology_systems_integration_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_home_identity_environment_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Home Identity & Environment Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Does the environment actively support its intended use and way of living, aesthetically and sensorially?" ;
+    qsm:occupantThreshold "Home aesthetic intentional; spaces designed for function and beauty; sensory preferences known; environment actively curated" ;
+    qsm:maintainerThreshold "Finishes and exterior grounds kept up; lighting and thermal setpoints managed" ;
+    qsm:competenceThreshold "Occupant: Home aesthetic intentional; spaces designed for function and beauty; sensory preferences known; environment actively curated; Maintainer: Finishes and exterior grounds kept up; lighting and thermal setpoints managed" .
+qsm:mc_ESTATE_home_identity_environment_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Home Identity & Environment Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Does the environment actively support its intended use and way of living, aesthetically and sensorially?" ;
+    qsm:maintainerThreshold "Finishes and exterior grounds kept up; lighting and thermal setpoints managed" ;
+    qsm:competenceThreshold "Maintainer: Finishes and exterior grounds kept up; lighting and thermal setpoints managed" .
+qsm:mcsa_home_identity_environment_management_finishes_paint_flooring_fixtures a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Finishes (paint, flooring, fixtures)" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_identity_environment_management, qsm:mc_ESTATE_home_identity_environment_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_identity_environment_management_garden_exterior_grounds a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Garden & exterior grounds" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_identity_environment_management, qsm:mc_ESTATE_home_identity_environment_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_identity_environment_management_lighting_thermal_systems_and_setpoints a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Lighting & thermal systems and setpoints" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_identity_environment_management, qsm:mc_ESTATE_home_identity_environment_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_identity_environment_management_interior_design_furnishing a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Interior design & furnishing" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_identity_environment_management ;
+    qsm:side "occupant" .
+qsm:mcsa_home_identity_environment_management_space_function_optimization a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Space function optimization" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_identity_environment_management ;
+    qsm:side "occupant" .
+qsm:mcsa_home_identity_environment_management_seasonal_decoration a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Seasonal decoration" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_identity_environment_management ;
+    qsm:side "occupant" .
+qsm:mcsa_home_identity_environment_management_sensory_preferences_light_sound_scent_thermal a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Sensory preferences (light, sound, scent, thermal)" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_identity_environment_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_household_culture_relationship_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Household Culture & Relationship Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Do household members feel genuinely comfortable, connected, and respected in this home?" ;
+    qsm:occupantThreshold "Household norms agreed and revisited; conflict resolution process active; shared rituals present; all voices heard; household values articulated; rest and leisure time protected" ;
+    qsm:competenceThreshold "Occupant: Household norms agreed and revisited; conflict resolution process active; shared rituals present; all voices heard; household values articulated; rest and leisure time protected" .
+qsm:mcsa_household_culture_relationship_management_household_norms_agreements a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Household norms & agreements" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_culture_relationship_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_culture_relationship_management_shared_rituals_connection a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Shared rituals & connection" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_culture_relationship_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_culture_relationship_management_conflict_resolution a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Conflict resolution" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_culture_relationship_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_culture_relationship_management_decision_making_processes a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Decision-making processes" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_culture_relationship_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_culture_relationship_management_household_values a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Household values" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_culture_relationship_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_culture_relationship_management_rest_leisure a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Rest & leisure" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_culture_relationship_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_community_social_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Community & Social Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Is the home connected to and comfortable within its surrounding community?" ;
+    qsm:occupantThreshold "Neighbor relationships active; social obligations managed; hospitality practiced; community involvement present" ;
+    qsm:maintainerThreshold "Owner community obligations met" ;
+    qsm:competenceThreshold "Occupant: Neighbor relationships active; social obligations managed; hospitality practiced; community involvement present; Maintainer: Owner community obligations met" .
+qsm:mc_ESTATE_community_social_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Community & Social Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Is the home connected to and comfortable within its surrounding community?" ;
+    qsm:maintainerThreshold "Owner community obligations met" ;
+    qsm:competenceThreshold "Maintainer: Owner community obligations met" .
+qsm:mcsa_community_social_management_owner_community_obligations_hoa_dues_duties_set_by_ordinance a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Owner community obligations (HOA dues, duties set by ordinance)" ;
+    qsm:subAreaOf qsm:mc_HEARTH_community_social_management, qsm:mc_ESTATE_community_social_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_community_social_management_neighbor_community_relationships a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Neighbor & community relationships" ;
+    qsm:subAreaOf qsm:mc_HEARTH_community_social_management ;
+    qsm:side "occupant" .
+qsm:mcsa_community_social_management_hospitality_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Hospitality management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_community_social_management ;
+    qsm:side "occupant" .
+qsm:mcsa_community_social_management_social_events_gatherings a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Social events & gatherings" ;
+    qsm:subAreaOf qsm:mc_HEARTH_community_social_management ;
+    qsm:side "occupant" .
+qsm:mcsa_community_social_management_external_relationship_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "External relationship management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_community_social_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_home_improvement_project_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Home Improvement & Project Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Is the place improving and adapting over time in line with its vision and resources?" ;
+    qsm:occupantThreshold "Minor repairs done; repair requests raised and followed up; personal upgrades tracked" ;
+    qsm:maintainerThreshold "Project backlog managed; current projects tracked; improvement budget allocated; contractor relationships established; completed projects documented" ;
+    qsm:competenceThreshold "Occupant: Minor repairs done; repair requests raised and followed up; personal upgrades tracked; Maintainer: Project backlog managed; current projects tracked; improvement budget allocated; contractor relationships established; completed projects documented" .
+qsm:mc_ESTATE_home_improvement_project_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Home Improvement & Project Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Is the place improving and adapting over time in line with its vision and resources?" ;
+    qsm:maintainerThreshold "Project backlog managed; current projects tracked; improvement budget allocated; contractor relationships established; completed projects documented" ;
+    qsm:competenceThreshold "Maintainer: Project backlog managed; current projects tracked; improvement budget allocated; contractor relationships established; completed projects documented" .
+qsm:mcsa_home_improvement_project_management_home_improvement_projects a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Home improvement projects" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_improvement_project_management, qsm:mc_ESTATE_home_improvement_project_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_improvement_project_management_renovation_remodeling a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Renovation & remodeling" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_improvement_project_management, qsm:mc_ESTATE_home_improvement_project_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_improvement_project_management_larger_repairs_upgrades a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Larger repairs & upgrades" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_improvement_project_management, qsm:mc_ESTATE_home_improvement_project_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_improvement_project_management_contractor_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Contractor management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_improvement_project_management, qsm:mc_ESTATE_home_improvement_project_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_improvement_project_management_improvement_budget_planning a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Improvement budget planning" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_improvement_project_management, qsm:mc_ESTATE_home_improvement_project_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_home_improvement_project_management_minor_repairs_the_lease_or_household_owns a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Minor repairs the lease or household owns" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_improvement_project_management ;
+    qsm:side "occupant" .
+qsm:mcsa_home_improvement_project_management_repair_requests a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Repair requests" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_improvement_project_management ;
+    qsm:side "occupant" .
+qsm:mcsa_home_improvement_project_management_personal_upgrades a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Personal upgrades" ;
+    qsm:subAreaOf qsm:mc_HEARTH_home_improvement_project_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_household_governance_decision_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Household Governance & Decision Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Are household decisions made well, fairly, and with clear authority — enabling adaptation?" ;
+    qsm:occupantThreshold "Decision rights clear; household goals set; priorities agreed; major decisions documented; governance reviewed periodically" ;
+    qsm:competenceThreshold "Occupant: Decision rights clear; household goals set; priorities agreed; major decisions documented; governance reviewed periodically" .
+qsm:mcsa_household_governance_decision_management_household_decision_framework a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Household decision framework" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_governance_decision_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_governance_decision_management_role_responsibility_clarity a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Role & responsibility clarity" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_governance_decision_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_governance_decision_management_partnership_agreements a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Partnership agreements" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_governance_decision_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_governance_decision_management_household_goal_setting a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Household goal-setting" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_governance_decision_management ;
+    qsm:side "occupant" .
+qsm:mcsa_household_governance_decision_management_priority_management a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Priority management" ;
+    qsm:subAreaOf qsm:mc_HEARTH_household_governance_decision_management ;
+    qsm:side "occupant" .
+qsm:mc_HEARTH_values_vision_legacy_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Values, Vision & Legacy Management" ;
+    qsm:stewardshipContext qsm:HEARTH ;
+    qsm:governedByLayer qsm:L4 ;
+    qsm:governingQuestion "Is the place being built as something meaningful, adapting to reflect the deepest values behind it?" ;
+    qsm:occupantThreshold "Household values documented; home vision articulated; estate planning initiated; legacy managed" ;
+    qsm:maintainerThreshold "Property succession planned; home purpose recorded as a building objective" ;
+    qsm:competenceThreshold "Occupant: Household values documented; home vision articulated; estate planning initiated; legacy managed; Maintainer: Property succession planned; home purpose recorded as a building objective" .
+qsm:mc_ESTATE_values_vision_legacy_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Values, Vision & Legacy Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L4 ;
+    qsm:governingQuestion "Is the place being built as something meaningful, adapting to reflect the deepest values behind it?" ;
+    qsm:maintainerThreshold "Property succession planned; home purpose recorded as a building objective" ;
+    qsm:competenceThreshold "Maintainer: Property succession planned; home purpose recorded as a building objective" .
+qsm:mcsa_values_vision_legacy_management_property_succession a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Property succession" ;
+    qsm:subAreaOf qsm:mc_HEARTH_values_vision_legacy_management, qsm:mc_ESTATE_values_vision_legacy_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_values_vision_legacy_management_home_purpose_as_a_building_objective a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Home purpose as a building objective" ;
+    qsm:subAreaOf qsm:mc_HEARTH_values_vision_legacy_management, qsm:mc_ESTATE_values_vision_legacy_management ;
+    qsm:side "maintainer" .
+qsm:mcsa_values_vision_legacy_management_household_values_articulation a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Household values articulation" ;
+    qsm:subAreaOf qsm:mc_HEARTH_values_vision_legacy_management ;
+    qsm:side "occupant" .
+qsm:mcsa_values_vision_legacy_management_home_vision a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Home vision" ;
+    qsm:subAreaOf qsm:mc_HEARTH_values_vision_legacy_management ;
+    qsm:side "occupant" .
+qsm:mcsa_values_vision_legacy_management_wills_guardianship a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Wills & guardianship" ;
+    qsm:subAreaOf qsm:mc_HEARTH_values_vision_legacy_management ;
+    qsm:side "occupant" .
+qsm:mcsa_values_vision_legacy_management_heirlooms_legacy_items a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Heirlooms & legacy items" ;
+    qsm:subAreaOf qsm:mc_HEARTH_values_vision_legacy_management ;
+    qsm:side "occupant" .
+qsm:mcsa_values_vision_legacy_management_generational_stewardship a owl:NamedIndividual, qsm:SubArea ;
+    rdfs:label "Generational stewardship" ;
+    qsm:subAreaOf qsm:mc_HEARTH_values_vision_legacy_management ;
+    qsm:side "occupant" .
+qsm:overlayOf a owl:ObjectProperty ; rdfs:domain qsm:ManagementCategory ; rdfs:range qsm:NeedsFramework ; rdfs:label "overlay of" .
+# overlay: well
+qsm:mc_well_indoor_air_quality_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Indoor Air Quality Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L7 ;
+    qsm:governingQuestion "Is the indoor air quality at all estate areas meeting health standards continuously?" ;
+    qsm:competenceThreshold "Air quality monitoring active in key zones; filtration systems specified and maintained; ventilation rates adequate; VOC and particulate levels below thresholds" .
+qsm:mc_well_indoor_air_quality_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_ventilation_fresh_air_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Ventilation & Fresh Air Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Is fresh, clean outdoor air delivered consistently throughout the estate?" ;
+    qsm:competenceThreshold "Ventilation rates verified by zone; mechanical ventilation maintained; natural ventilation paths unobstructed; outdoor air quality monitored and filtered" .
+qsm:mc_well_ventilation_fresh_air_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_water_quality_treatment_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Water Quality & Treatment Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L6 ;
+    qsm:governingQuestion "Is the water supply at all points of use meeting health and quality standards?" ;
+    qsm:competenceThreshold "Water tested regularly at point of use; filtration systems maintained; softening/treatment systems operational; water quality records maintained" .
+qsm:mc_well_water_quality_treatment_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_water_systems_features_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Water Systems & Features Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Are all water systems and features maintained for safety, function, and quality?" ;
+    qsm:competenceThreshold "Pool/spa water tested and treated to standard; plumbing leak-free; water features operational; Legionella risk managed; irrigation functional" .
+qsm:mc_well_water_systems_features_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_estate_food_nutrition_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Estate Food & Nutrition Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Are estate occupants supported in accessing high-quality, nutritious food aligned with their values?" ;
+    qsm:competenceThreshold "Food philosophy documented; nutritional standards defined; sourcing partnerships established; chef/kitchen team briefed; dietary needs of all occupants met" .
+qsm:mc_well_estate_food_nutrition_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_kitchen_dining_environment_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Kitchen & Dining Environment Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Are kitchen systems and dining environments supporting healthy eating and social connection?" ;
+    qsm:competenceThreshold "Kitchen systems functional; food safety standards met; dining spaces designed for connection; food storage adequate; kitchen equipment maintained" .
+qsm:mc_well_kitchen_dining_environment_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_daylighting_natural_view_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Daylighting & Natural View Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Are estate spaces optimized for natural daylight and outdoor views while managing glare?" ;
+    qsm:competenceThreshold "Daylight levels measured in key spaces; window treatments managed for light/glare; views to outdoors maintained; seasonal light management active" .
+qsm:mc_well_daylighting_natural_view_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_circadian_artificial_lighting_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Circadian & Artificial Lighting Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Does artificial lighting support circadian health and appropriate task/ambient needs?" ;
+    qsm:competenceThreshold "Lighting systems calibrated for circadian rhythms; wake/sleep lighting schedules programmed; task lighting adequate; color temperature controlled by time of day" .
+qsm:mc_well_circadian_artificial_lighting_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_fitness_recreation_facility_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Fitness & Recreation Facility Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Are estate fitness and recreation facilities maintained, safe, and actively used?" ;
+    qsm:competenceThreshold "All fitness equipment operational and safe; pool managed to standards; courts/fields maintained; fitness programming available; usage tracked" .
+qsm:mc_well_fitness_recreation_facility_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_grounds_landscape_active_circulation_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Grounds, Landscape & Active Circulation Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Do estate grounds support movement, nature access, and healthy outdoor environments?" ;
+    qsm:competenceThreshold "Grounds maintained to standard; walking/movement paths functional; landscape healthy and seasonal; outdoor comfort features operational; nature access integrated" .
+qsm:mc_well_grounds_landscape_active_circulation_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_climate_control_thermal_comfort_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Climate Control & Thermal Comfort Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L7 ;
+    qsm:governingQuestion "Are estate spaces maintained within optimal thermal comfort ranges for occupant health?" ;
+    qsm:competenceThreshold "Temperature and humidity monitored by zone; individual preferences logged and honored; HVAC calibrated for comfort; seasonal transitions managed proactively" .
+qsm:mc_well_climate_control_thermal_comfort_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_outdoor_thermal_comfort_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Outdoor Thermal Comfort Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Are outdoor estate spaces comfortable for year-round occupant use?" ;
+    qsm:competenceThreshold "Shading structures maintained; outdoor heating/cooling operational; seasonal adjustments made; outdoor furniture and spaces weather-appropriate" .
+qsm:mc_well_outdoor_thermal_comfort_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_acoustic_environment_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Acoustic Environment Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Are estate spaces acoustically optimized — quiet where needed, vibrant where desired?" ;
+    qsm:competenceThreshold "Acoustic standards defined by room type; noise levels monitored; sound isolation functioning; AV and music systems maintained; mechanical noise controlled" .
+qsm:mc_well_acoustic_environment_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_chemical_safety_material_health_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Chemical Safety & Material Health Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Are materials, products, and chemicals throughout the estate meeting health and safety standards?" ;
+    qsm:competenceThreshold "Procurement standards for materials documented; cleaning chemicals health-reviewed; VOC standards for finishes applied; hazardous materials inventory maintained" .
+qsm:mc_well_chemical_safety_material_health_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_mental_wellness_restorative_environment_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Mental Wellness & Restorative Environment Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L2 ;
+    qsm:governingQuestion "Does the estate provide environments that actively support mental recovery and cognitive health?" ;
+    qsm:competenceThreshold "Quiet/restorative spaces designated and maintained; biophilic design elements active; nature access easy; technology-free zones established; stress-reduction amenities functional" .
+qsm:mc_well_mental_wellness_restorative_environment_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_staff_occupant_wellbeing_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Staff & Occupant Wellbeing Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Are all estate staff and occupants actively supported in their physical and mental wellbeing?" ;
+    qsm:competenceThreshold "Staff wellbeing checked regularly; occupant needs assessed and responded to; wellbeing programming in place; caregiver burden managed; burnout signals monitored" .
+qsm:mc_well_staff_occupant_wellbeing_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_occupant_experience_social_environment_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Occupant Experience & Social Environment Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Does the estate actively support meaningful social connection and community among occupants?" ;
+    qsm:competenceThreshold "Social spaces designed and maintained; gatherings programmed; occupant preferences known; hospitality culture active and consistent" .
+qsm:mc_well_occupant_experience_social_environment_management qsm:overlayOf qsm:nf_well .
+qsm:mc_well_estate_external_community_relations_management a owl:NamedIndividual, qsm:ManagementCategory ;
+    rdfs:label "Estate External Community & Relations Management" ;
+    qsm:stewardshipContext qsm:ESTATE ;
+    qsm:governedByLayer qsm:L5 ;
+    qsm:governingQuestion "Is the estate a responsible neighbor and engaged member of its surrounding community?" ;
+    qsm:competenceThreshold "Community relationships active; external obligations managed; estate's impact on neighbors managed; civic and social presence maintained" .
+qsm:mc_well_estate_external_community_relations_management qsm:overlayOf qsm:nf_well .
 
 # ===== SECTION 7: INSTANCES (A-BOX) =====
 qsm:fam_operational a owl:NamedIndividual, qsm:Family ; rdfs:label "Operational Family" ;

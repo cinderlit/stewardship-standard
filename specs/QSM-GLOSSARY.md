@@ -6,7 +6,7 @@
 **Maintainer:** Caitlin · Excentropy  
 **License:** CC BY 4.0  
 **Published:** 2026-06-25  
-**Dependent Specs:** QSM v1.1.0, THRIVE v1.1.0, TSS v1.2.0, QSM-ARCH v1.2.0, QSM-FAI v1.3.0
+**Dependent Specs:** QSM v1.2.0, THRIVE v1.1.0, TSS v1.2.0, QSM-ARCH v1.2.0, QSM-FAI v1.3.0
 
 ---
 
@@ -30,13 +30,15 @@ For normative requirements, see the relevant spec document cited in each entry.
 
 **CREST** — a governance context with authority distributed across a board/collective/community; the distributed-authority variant of CHARTER (e.g. an HOA). (QSM)
 
-**ESTATE** — stewardship of a property or physical asset kept up over time, from one house to a portfolio, held by identified stewards, containing no other contexts. HEARTH and ESTATE are sibling context types. It carries two optional links, neither of which is nesting: `stewardedBy`, who is accountable for the property (a SELF, HEARTH, or CHARTER), and `homeOf`, the HEARTH that lives there (at most one at a time). A business that owns property is a CHARTER; the property is the ESTATE. (QSM)
+**ESTATE** — stewardship of a property or physical asset kept up over time, from one house to a portfolio, held by identified stewards, containing no other contexts. HEARTH and ESTATE are sibling context types. It carries two optional links, neither of which is nesting: `stewardedBy`, who is accountable for the property (a SELF, HEARTH, CHARTER, or CREST), and `maintainerOf`, the Spaces it keeps up; `homeOf` is derived, not stored. Default needs framework: Building Performance, with WELL as an optional overlay. A business that owns property is a CHARTER; the property is the ESTATE. (QSM)
 
-**HEARTH** — a lived-in household: one or more stewards sharing household systems and operations. (QSM)
+**HEARTH** — a lived-in household: one or more stewards sharing household systems and operations. Default needs framework: Max-Neef, at household scale. (QSM)
 
 **SELF** — an individual's own stewardship context; steward is the person themselves. (QSM)
 
 **Decision** — A recorded choice made within a context, with provenance, rationale, and lifecycle state. Decisions live in the Memory layer. (QSM-ARCH)
+
+**Duties**: The five parts of a responsibility for a place catalogue sub-area: notice, plan, do, fund, and check. Each responsibility has exactly one owner, and each duty is allocated to one or more parties. (QSM)
 
 **Engine** — A named functional capability within a layer. Engines are what layers do — a layer is defined by the set of engines it contains. (QSM-ARCH)
 
@@ -44,9 +46,11 @@ For normative requirements, see the relevant spec document cited in each entry.
 
 **Event** — A discrete occurrence captured by the Intake or Observation layers. Events are time-stamped, typed, and classified before being routed. (QSM-ARCH)
 
-**Fundamental human need** — In Max-Neef's taxonomy: one of nine universal, non-hierarchical, simultaneously active needs. The nine needs are: Subsistence, Protection, Affection, Understanding, Participation, Leisure, Creation, Identity, Freedom. Needs are constant; satisfiers vary. (THRIVE)
+**Fundamental human need** — In Max-Neef's taxonomy: one of nine universal, non-hierarchical, simultaneously active needs. The nine needs are: Subsistence, Protection, Affection, Understanding, Participation, Idleness (rest, play, leisure), Creation, Identity, Freedom. Needs are constant; satisfiers vary. (THRIVE)
 
 **Governance** — The layer that defines authority, policy, constraints, review cadence, and escalation paths. Governance SHOULD be grounded in Intent. (QSM-ARCH)
+
+**homeOf**: A derived relation, never stored: a HEARTH is the occupant of a Space that an ESTATE is maintainer of, or of a child of one. (QSM)
 
 **Intent** — The layer that declares what a context is for, what it values, and what orients its decisions. The first layer in the QSM operating model. (QSM-ARCH)
 
@@ -58,6 +62,8 @@ For normative requirements, see the relevant spec document cited in each entry.
 
 **Load** — A demand placed on an entity's capacity — a resource draw that reduces available capacity for other demands. (THRIVE)
 
+**maintainerOf**: The link from a HEARTH or ESTATE to a Space it keeps up. Records the title holder: a specific context or `external`. (QSM)
+
 **Memory** — The layer that holds what the system knows: models, decisions, documentation, and reference truth. The authoritative record for persistent, intentional knowledge. Ephemeral operational state and derived caches do not belong here. (QSM-ARCH)
 
 **Model** — A structured representation of knowledge in the Memory layer — a pattern, schema, or framework used to interpret current state. (QSM-ARCH)
@@ -66,7 +72,11 @@ For normative requirements, see the relevant spec document cited in each entry.
 
 **NeedsDimension** — The abstract superclass in the QSM ontology for all needs framework vocabularies. Subclasses include MaxNeefNeed and MaslowTier. (qsm-ontology-v3)
 
+**occupantOf**: The link from a HEARTH to the Space it lives in. Records tenure: owned, rented, or other. One occupying HEARTH per Space at a time. (QSM)
+
 **Observation** — The layer that senses what is happening and what happened. Produces verified states, audit trails, and anomaly flags. Distinct from Adaptation. (QSM-ARCH)
+
+**Place catalogue**: The one set of management categories shared by HEARTH and ESTATE. Each sub-area is tagged occupant or maintainer, and each side of a category has its own competence threshold. (QSM)
 
 **Practice** — The layer that carries out the sustained work of stewardship — routines, tasks, and interventions that keep the context functioning. Formerly called Execution. (QSM-ARCH)
 
@@ -77,6 +87,8 @@ For normative requirements, see the relevant spec document cited in each entry.
 **Satisfier** — A practice, resource, relationship, or structure that addresses a fundamental need. Satisfiers vary across persons and contexts; needs do not. In QSM: management categories are satisfiers. (THRIVE)
 
 **Signal** — The layer that surfaces current state and routes attention to what matters. Signal is always derivative of Memory and Observation — it is never the authoritative record. (QSM-ARCH)
+
+**Space**: A place that contexts steward: a parcel, building, unit, or room. A Space is a thing, not a context type, and can carry an objectives record (requirements, design intent, target condition) owned by its maintainer. (QSM)
 
 **State** — The current condition of an object, context, or system as observed or recorded at a point in time. State lives in Observation; if deliberately recorded, it is promoted to Memory. (QSM-ARCH)
 
