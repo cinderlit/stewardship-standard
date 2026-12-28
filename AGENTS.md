@@ -39,6 +39,10 @@ Target `T3` · 3 gap(s):
 
 _Rules: [`governance-requirements.yaml`](../../portfolio/governance-requirements.yaml)_
 
+## Hosted services
+
+To connect to anything this venture hosts (address, login, key location, logs, deploy, health), read `cinderlit-work-system/work-system/registry/services.yaml`. None for this venture yet.
+
 ## Authority + rules
 
 Read [`CANON.md`](../cinderlit-work-system/work-system/CANON.md) first (fact-class ownership, read/precedence). Then [`governance-preamble.md`](../cinderlit-work-system/work-system/governance-preamble.md) for shared agent rules.
